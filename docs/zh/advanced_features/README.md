@@ -113,6 +113,7 @@ msprof-analyze分析特性的输出交付件详细内容请参见[recipe结果�
 | cann_api_sum  | CANN层API的汇总。                                            | -                                                       |
 | mstx_sum      | MSTX自定义打点汇总。                                         | -                                                       |
 | free_analysis | 提供对Device侧大块空闲时间的自动分析能力，能够识别空闲时间产生的原因，帮助用户定位性能问题。 | [空闲时间原因分析](./free_analysis_instruct.md) |
+| pipeline_pending_tasks | 基于 trace_view.json 计算一级流水(Python CPU)与二级流水(CANN CPU)各时刻的待执行任务数，输出 Counter 柱状图，用于定位队列拥塞与算子下发瓶颈。 | [流水待执行任务数分析](./pipeline_pending_tasks_instruct.md) |
 
 ##### 5.1.1.5 其他特性
 

@@ -113,6 +113,7 @@ For details about the output deliverables of `msprof-analyze` features, see the 
 | cann_api_sum | Summarizes CANN APIs. | - |
 | mstx_sum | Summarizes MSTX custom instrumentation. | - |
 | free_analysis | Automatically analyzes large idle periods on the device, identifies their causes, and helps users locate performance issues. | [free_analysis](./free_analysis_instruct.md) |
+| pipeline_pending_tasks | Computes the pending task count of the first-level pipeline (Python CPU) and the second-level pipeline (CANN CPU) at each moment from trace_view.json and emits Counter events, helping locate queue congestion and operator dispatch bottlenecks. | [pipeline_pending_tasks](./pipeline_pending_tasks_instruct.md) |
 
 ##### 5.1.1.5 Other Features
 

@@ -58,7 +58,7 @@ class AnalysisFacade:
         self.params = params
 
     def cluster_analyze(self):
-        # 多个profiler用多进程处理
+        # Use multiple processes for multiple profilers
         process_list = []
         if self.params.get(Constant.DATA_TYPE) == Constant.DB:
             analysis_module = self.db_module
@@ -70,7 +70,7 @@ class AnalysisFacade:
         completed_processes = Value('i', 0)
         lock = Lock()
 
-        # 自定义进度条格式，显示已完成任务数量和总数量
+        # Custom progress bar format showing completed and total task counts
         bar_format = '{l_bar}{bar} | {n_fmt}/{total_fmt}'
         config = {
             "force": AdditionalArgsManager().force,
@@ -150,6 +150,12 @@ class AnalysisFacade:
         else:
             logger.info("No cluster statistics tables were written.")
         set_json_success(msg_dict=message)
+
+    @staticmethod
+    def supports_text_input(analysis_mode: str) -> bool:
+        """Return whether the selected recipe declares support for TEXT (trace_view.json only) input."""
+        recipe_class = get_class_from_name(analysis_mode)
+        return bool(recipe_class and getattr(recipe_class[1], "supports_text_input", False))
 
     def cluster_analyze_with_recipe(self):
         recipes = [["CommunicationGroupMap", CommunicationGroupMap]]
