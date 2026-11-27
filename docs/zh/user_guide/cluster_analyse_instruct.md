@@ -327,7 +327,7 @@ db 格式性能数据解析后生成的集群分析数据库，用于支撑 Mind
 | `synchronization_time_ratio` | 同步耗时占比，有效值为 0 到 1 的小数，不可用时为 -1。 |
 | `wait_time_ratio` | 等待耗时占比，有效值为 0 到 1 的小数，不可用时为 -1。              |
 
-配置`Level0`采集性能数据时， `transit_time`、`wait_time`、`synchronization_time`、`idle_time` 未采集，`synchronization_time_ratio`、`wait_time_ratio不可用`，均显示为`-1`。
+配置`Level0`采集性能数据时， `transit_time`、`wait_time`、`synchronization_time`、`idle_time` 未采集，`synchronization_time_ratio`、`wait_time_ratio`不可用，均显示为`-1`。
 
 ##### 4.3.5.5 `ClusterCommunicationBandwidth`
 

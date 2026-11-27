@@ -377,7 +377,7 @@ O列：TP Index，指集群数据按照并行策略切分后所属TP组的索引
 
 ## 8. communication_group_map
 
-设置-m communication_group_map，会生成以下表。
+设置-m communication_group_map时，会生成以下表。
 
 ### 8.1 CommunicationGroupMapping
 
@@ -589,7 +589,7 @@ O列：TP Index，指集群数据按照并行策略切分后所属TP组的索引
 
 ## 16. pp_chart
 
-说明： 这个能力需要首先要使用轻量化打点在前反向前后打点，然后使用msprof-analyze进行处理，最后用MindStudio Insight进行显示。
+说明： 这个能力需要首先使用轻量化打点在前反向前后打点，然后使用msprof-analyze进行处理，最后用MindStudio Insight进行显示。
 
 ### 16.1 打点
 
@@ -604,7 +604,7 @@ def step_wrapper(func, msg: str):
             new_msg["name"] = "forward_backward_overlapping"
         if "current_microbatch" in kwargs:
             new_msg["current_microbatch"] = kwargs["current_microbatch"]
-        if msg == "WeightGradStore_pop" and len(WeightGradStore.cache) == 0:
+        if msg == "WeightGradStore.pop" and len(WeightGradStore.cache) == 0:
             mstx_state_step_range_id = None
         else:
             mstx_state_step_range_id = torch_npu.npu.mstx.range_start(str(new_msg), torch_npu.npu.current_stream())

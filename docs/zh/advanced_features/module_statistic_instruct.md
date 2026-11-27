@@ -55,7 +55,7 @@ msprof-analyze -m module_statistic -d ./result --export_type text
 **输出说明**
 
 * 当--export_type设置为db时，在-o参数指定路径下生成`cluster_analysis_output/cluster_analysis.db`文件，在该文件中生成`ModuleStatistic`表。
-* 当--export_type设置为text时，每张卡生成独立的module_statistic_{rank_id}.xlsx文件。
+* 当--export_type设置为text时，每张卡生成独立的`module_statistic_{rank_id}.xlsx`文件。
 
 具体介绍请参见[输出结果文件说明](#4-输出结果文件说明)。
 

@@ -4,7 +4,7 @@
 
 本节介绍如何采集pp流水图数据、使用msprof-analyze工具分析pp流水图，以及使用MindStudio Insight工具呈现pp流水图进行数据分析。
 
-**pp流水图**指的是将实际pp域内的流水排布进行可视化呈现，可以分析全局通信与前向反向关键耗时信息。对于transformer的模型1F1B、DualPipeV等pp并行策略，当前无法可视化展示。
+**pp流水图**指的是将实际pp域内的流水排布进行可视化呈现，可以分析全局通信与前向反向关键耗时信息。对于transformer模型的1F1B、DualPipeV等pp并行策略，当前无法可视化展示。
 
 **1F1B和DualPipeV的理论效果图**
 
@@ -162,7 +162,7 @@ msprof-analyze cluster -m pp_chart -d ./cluster_data
 
 用户无需关注该表字段的具体含义，可以直接使用MindStudio Insight呈现。MindStudio Insight工具的详细安装和操作请参见《[MindStudio Insight工具用户指南](https://gitcode.com/Ascend/msinsight/blob/master/docs/zh/user_guide/overview.md)》。
 
-在MindStudio Insight工具导入分析后的性能数据，在Summary页面点击Generate后按照如下截图配置。
+在MindStudio Insight工具中导入分析后的性能数据，在Summary页面点击Generate后按照如下截图配置。
 
 ![操作步骤](../figures/pp_chart_operation_steps.png)
 
