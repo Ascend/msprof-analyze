@@ -36,7 +36,7 @@ inductor+triton融合算子性能对比，是指对inductor+triton框架自动�
 1. 准备包含inductor场景的脚本或者模型。
 
     ```python
-   import torch
+    import torch
 
     def add(a, b):
         return a + b

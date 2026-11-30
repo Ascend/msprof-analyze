@@ -50,7 +50,7 @@ msprof-analyze compare \
 
 ### 2.3 结果解读
 
-比对完成后，建议先打开`performance_comparison_result_*.xlsx`，按以下顺序阅读，先定界方向，再定位具体劣化点。
+比对完成后，建议先打开`performance_comparison_result_*.xlsx`，按以下顺序阅读，先界定方向，再定位具体劣化点。
 
 **第一步：看总体性能定方向**
 
@@ -150,7 +150,7 @@ for step in range(step_number):
 
 PyTorch Profiler采集结果数据目录结构如下：
 
-```Python
+```text
 |- pytorch_profiling
     |- *.pt.trace.json
 ```

@@ -71,7 +71,7 @@ NPU 和 GPU 性能数据拆解比对（`calibrate_npu_gpu`）是 msprof-analyze 
    # 使用 vllm 的 profiler 能力，如果要支持 mstx 需要修改 vllm-ascend/vllm_ascend/worker/worker_v1.py
    # - 修改 experimental_config 中的 mstx 为 True，开启自定义打点功能
    # - 数据导出类型 export_type 添加 db
-   # - vllm 推理时候打开 enforce_eager=True
+   # - vllm 推理时打开 enforce_eager=True
 
    dir_model="/path/to/model"
    dir_output_prof="/path/to/model_profile_npu"
