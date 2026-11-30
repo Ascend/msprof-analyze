@@ -152,7 +152,7 @@ for step in range(step_number):
 
 PyTorch Profiler采集结果数据目录结构如下：
 
-```Python
+```text
 |- pytorch_profiling
     |- *.pt.trace.json
 ```
@@ -436,7 +436,7 @@ Index列完整字段说明：
 |                              |                                                | Vector ( No Trans)                  | 非转换类Vector算子。                                                                                                                                                                           |
 |                              | Cube                                           |                                     | 未识别出Flash Attention、Conv和Matmul的Cube算子。                                                                                                                                                 |
 |                              | SDMA (Tensor Move)                             |                                     | 拷贝类任务。                                                                                                                                                                                  |
-|                              | Other                                          |                                     | AICPU、DSA等其他算子。                                                                                                                                                                         |
+|                              | Other                                          |                                     | AI CPU、DSA等其他算子。                                                                                                                                                                         |
 | Uncovered Communication Time |                                                |                                     | 通信未掩盖耗时，包含卡间等待时间。                                                                                                                                                                       |
 |                              | {group_name}: Group group_name_* Communication |                                     | 通信域，格式为：`{通信域名}: Group group_name_* Communication`，*表示通信域的编号。                                                                                                                           |
 |                              |                                                | Wait                                | 卡间同步等待耗时（仅针对NPU数据）。                                                                                                                                                                     |
@@ -483,7 +483,7 @@ activities配置仅采集NPU数据，不配置experimental_config参数以及其
 | SDMA Time(Num) | 拷贝类任务耗时，Num表示计算的次数。 |
 | Free Time | 调度耗时 = E2E耗时 - 算子耗时 - 通信不可掩盖耗时。Free的定义为Device侧既不在通信也不在计算的时间，因此包含拷贝时间（SDMA Time）。 |
 | E2E Time(Not minimal profiling) | E2E总耗时，计算流端到端耗时。当存在Not minimal profiling时，表示该时间存在性能膨胀，会影响通信和调度耗时。 |
-| Other Time | AICPU、DSA、TensorMove等其他算子耗时。 |
+| Other Time | AI CPU、DSA、TensorMove等其他算子耗时。 |
 
 ### 6.3 算子性能
 

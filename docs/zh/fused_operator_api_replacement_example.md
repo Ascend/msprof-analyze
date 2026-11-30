@@ -304,11 +304,11 @@ r1 = torch.rand([1, 8192, 1, 128]).cuda()
 r2 = torch.rand([1, 8192, 1, 128]).cuda()
 
 def torch_func(x, r1, r2):
-   x1, x2 = x[..., : x.shape[-1] // 2], x[..., x.shape[-1] // 2:]
-   # x1, x2 = torch.chunk(x, 2, -1)
-   x_new = torch.cat((-x2, x1), dim=-1)
-   output = r1 * x + r2 * x_new
-   return output
+    x1, x2 = x[..., : x.shape[-1] // 2], x[..., x.shape[-1] // 2:]
+    # x1, x2 = torch.chunk(x, 2, -1)
+    x_new = torch.cat((-x2, x1), dim=-1)
+    output = r1 * x + r2 * x_new
+    return output
 
 result = torch_func(x, r1, r2)
 ```

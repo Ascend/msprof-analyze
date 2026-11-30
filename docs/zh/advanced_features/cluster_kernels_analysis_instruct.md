@@ -70,7 +70,7 @@ python3 cluster_prof_info_analysis.py -d ./cluster_data -t html -n 5
 
 ### 4.1 cluster_duration_time_analysis.csv
 
-将算子以op_name、input_shape、input_size、output_shape进行分类，统计每一类算子，在不同节点（node）的不同卡（device）上，执行时间的最大、最小、方差、平均时间以及范围。
+将算子以op_name、input_shape、input_data_type、output_shape进行分类，统计每一类算子，在不同节点（node）的不同卡（device）上，执行时间的最大、最小、方差、平均时间以及范围。
 
 ### 4.2 xxx_info.html
 
@@ -80,7 +80,7 @@ time和ratio表示AI Core和AI Vector Core算子性能指标中的耗时和占�
 
 以html文件展示TopN算子执行耗时和占比的箱线图。
 
-有TopN个算子就会有TopN个坐标系，每个坐标系表示一个算子的特性，以total_time的平均值从左向右、从上到下依次排序。
+有TopN个算子就会有TopN个坐标系，每个坐标系表示一个算子的特性，以Task Duration(us)的方差从大到小从左向右、从上到下依次排序。
 
 - 横坐标：node_device表示第几个node的第几张卡，从小到大排序。
 - 纵坐标：时间。
