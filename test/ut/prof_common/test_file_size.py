@@ -24,8 +24,10 @@ from unittest.mock import patch
 
 from msprof_analyze.advisor.utils.file import FileOpen
 from msprof_analyze.advisor.utils.utils import check_path_valid
+from msprof_analyze.cluster_analyse.common_func.empty_class import EmptyClass
 from msprof_analyze.prof_common.additional_args_manager import AdditionalArgsManager
 from msprof_analyze.prof_common.constant import Constant
+from msprof_analyze.prof_common.database_service import DatabaseService
 from msprof_analyze.prof_common.db_manager import DBManager
 from msprof_analyze.prof_common.file_manager import FileManager, check_db_path_valid
 from msprof_analyze.prof_common.file_size import FileSizeError, check_file_size
@@ -97,8 +99,7 @@ class TestFileSize(unittest.TestCase):
         with patch('os.path.getsize', return_value=60 * 1024**3):
             self.assertTrue(check_db_path_valid(self.db_path))
         with patch('os.path.getsize', return_value=60 * 1024**3 + 1):
-            with self.assertRaises(FileSizeError):
-                check_db_path_valid(self.db_path)
+            self.assertFalse(check_db_path_valid(self.db_path))
 
     def test_invalid_environment_is_explicit(self):
         for name, text in [('MSPROF_ANALYZE_MAX_FILE_SIZE_GIB', False),
@@ -119,20 +120,27 @@ class TestFileSize(unittest.TestCase):
                 self.assertEqual(reader(self.paths[suffix]), expected)
             self.assertTrue(check_db_path_valid(self.db_path))
 
-    def test_db_oversize_does_not_return_an_empty_connection(self):
+    def test_db_oversize_is_skipped_without_interrupting_analysis(self):
         with patch('os.path.getsize', return_value=Constant.MAX_READ_DB_FILE_BYTES + 1):
-            with self.assertRaises(FileSizeError):
-                DBManager.create_connect_db(self.db_path)
+            self.assertFalse(check_db_path_valid(self.db_path))
+            conn, curs = DBManager.create_connect_db(self.db_path)
+            self.assertIsInstance(conn, EmptyClass)
+            self.assertIsInstance(curs, EmptyClass)
             self.assertTrue(check_db_path_valid(self.db_path, is_create=True))
         with patch('os.path.getsize', return_value=21 * 1024**3):
             self.assertTrue(check_db_path_valid(self.db_path))
+
+    def test_database_service_query_data_skips_oversize_db(self):
+        service = DatabaseService(self.db_path, None)
+        service.add_table_for_query('example', ['value'])
+        with patch('os.path.getsize', return_value=Constant.MAX_READ_DB_FILE_BYTES + 1):
+            self.assertEqual(service.query_data(), {})
 
     def test_explicit_db_limit_takes_precedence(self):
         os.environ['MSPROF_ANALYZE_MAX_FILE_SIZE_GIB'] = 'invalid'
         with patch('os.path.getsize', return_value=1024):
             self.assertTrue(check_db_path_valid(self.db_path, max_size=1024))
-            with self.assertRaisesRegex(FileSizeError, 'explicit byte limit'):
-                check_db_path_valid(self.db_path, max_size=1023)
+            self.assertFalse(check_db_path_valid(self.db_path, max_size=1023))
 
     def test_size_configuration_keeps_path_validation(self):
         os.environ['MSPROF_ANALYZE_MAX_FILE_SIZE_GIB'] = '60'

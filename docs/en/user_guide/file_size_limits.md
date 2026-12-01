@@ -19,9 +19,10 @@ Unset variables use the defaults. Empty values, zero, negative values, and non-i
 These variables change size checks only; ownership and permission checks still apply.
 Some internal interfaces accept explicit byte limits, which take precedence over environment variables.
 
-Oversized files raise `FileSizeError`, a subclass of `RuntimeError`, with the path, actual size in bytes,
-effective limit, and adjustment instructions. Shared readers do not return empty dictionaries, lists, strings,
-or database connections because of a size limit. Existing empty-file and corrupted-file handling is retained.
+Oversized CSV, JSON, YAML, and plain text files raise `FileSizeError`, a subclass of `RuntimeError`, with the path,
+actual size in bytes, effective limit, and adjustment instructions. Shared readers do not return empty dictionaries,
+lists, or strings because of a size limit. An oversized DB file is skipped with a logged error (the database is not
+read), which does not interrupt the rest of the analysis. Existing empty-file and corrupted-file handling is retained.
 
 Shared checks that previously supported `--force` still do. This option also bypasses ownership and permission checks.
 When `--force` bypasses the size check, the environment variables above are not read.
