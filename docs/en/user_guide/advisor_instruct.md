@@ -125,7 +125,7 @@ msprof-analyze advisor schedule -d <profiling_path> [-o <output_path>] [-cv <can
 
 | Option | Required/Optional | Description |
 | --- | --- | --- |
-| `--force` | Optional | Forces `advisor` to run. When specified, the following checks are skipped: ownership check (allowing execution even if the current user is not the owner of the specified directory or files) and file size check (allowing execution even if a CSV file exceeds 5 GB, a JSON file exceeds 10 GB, or a DB file exceeds 8 GB). Specifying this option enables forced execution. If not specified, forced execution is disabled by default. |
+| `--force` | Optional | Forces `advisor` to run. When specified, the following checks are skipped: ownership check (allowing execution even if the current user is not the owner of the specified directory or files) and file size check (allowing execution even if a CSV file exceeds 50 GiB, a JSON file exceeds 50 GiB, or a DB file exceeds 50 GiB). Specifying this option enables forced execution. If not specified, forced execution is disabled by default. |
 | `-l` `--language` | Optional | Specifies the language of the analysis results. Valid values: `cn` (Chinese, default) or `en` (English). |
 | `--debug` | Optional | Enables detailed stack trace information when a tool error occurs. Specifying this option enables debug mode. If not specified, debug mode is disabled by default. |
 | `-h` or `--help` | Optional | Displays help information for the subcommands and options of the current command. |
@@ -551,4 +551,6 @@ For a single-rank scenario, specify the `*_ascend_pt` or `*_ascend_ms` directory
 
 **Q8: What Should I Do If the Tool Does Not Run Because the File Is Too Large or the Ownership Is Inconsistent?**
 
-After confirming the risks, you can use `--force`. This option forces the tool to skip directory or file ownership checks and ignore the file size checks for CSV files larger than 5 GB, JSON files larger than 10 GB, and DB files larger than 8 GB.
+After confirming the risks, you can use `--force`. This option forces the tool to skip directory or file ownership checks and ignore the file size checks for CSV files larger than 50 GiB, JSON files larger than 50 GiB, and DB files larger than 50 GiB.
+
+See [File size limits](file_size_limits.md) for defaults, independent configuration, and oversized input behavior.

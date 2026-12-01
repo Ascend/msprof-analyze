@@ -21,6 +21,7 @@ import platform
 from msprof_analyze.prof_common.logger import get_logger
 from msprof_analyze.prof_common.constant import Constant
 from msprof_analyze.prof_common.additional_args_manager import AdditionalArgsManager
+from msprof_analyze.prof_common.file_size import check_file_size
 
 logger = get_logger()
 
@@ -248,14 +249,8 @@ class PathManager:
     def check_file_size(cls, file_path: str):
         if not os.path.exists(file_path):
             raise FileNotFoundError(f"The file {file_path} does not exists.")
-        if AdditionalArgsManager().force:
-            return
-        file_size = os.path.getsize(file_path)
-        if file_size > Constant.MAX_FILE_SIZE_5_GB:
-            raise RuntimeError(
-                f"The file({file_path}) size is {file_size} Byte, exceeds the preset max value. "
-                f"{Constant.FORCE_BYPASSES_SECURITY}"
-            )
+        text = os.path.splitext(file_path)[1].lower() in ('.txt', '.log', '.ini', '.cfg')
+        check_file_size(file_path, text=text)
 
     @classmethod
     def expanduser_for_cli(cls, ctx, parm, str_name: str):
