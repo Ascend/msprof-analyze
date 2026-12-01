@@ -321,7 +321,7 @@ Supported when `--enable_kernel_compare` is specified.
 
 | Option | Required/Optional | Description | Supported by TorchNPU | Supported by MindSpore |
 | --- | --- | --- | --- | --- |
-| `--force` | Optional | Forcibly executes `compare`. When specified, the following checks can be forcibly skipped: if the specified directory or file is not owned by the current user, ignore the ownership check and proceed with execution; if a CSV file exceeds 5 GB, a JSON file exceeds 10 GB, or a DB file exceeds 8 GB, ignore the file size check and proceed with execution; if the read or write permissions of the specified directory or file do not meet the validation requirements, ignore the permission check and proceed with execution. Specifying this parameter enables forced execution; if it is not specified, forced execution is disabled. | Yes | Yes |
+| `--force` | Optional | Forcibly executes `compare`. When specified, the following checks can be forcibly skipped: if the specified directory or file is not owned by the current user, ignore the ownership check and proceed with execution; if a CSV file exceeds 50 GiB, a JSON file exceeds 50 GiB, or a DB file exceeds 50 GiB, ignore the file size check and proceed with execution; if the read or write permissions of the specified directory or file do not meet the validation requirements, ignore the permission check and proceed with execution. Specifying this parameter enables forced execution; if it is not specified, forced execution is disabled. | Yes | Yes |
 | `--debug` | Optional | Enables DEBUG-level information in the logs when the tool reports an error, to facilitate troubleshooting. Specifying this parameter enables debug mode; if it is not specified, debug mode is disabled. | Yes | Yes |
 | `-h` or `--help` | Optional | Displays help information about the subcommands or related parameters of the current command. | Yes | Yes |
 
@@ -629,3 +629,5 @@ A: You can configure `--gpu_flow_cat`. Open the GPU JSON file in `chrome://traci
 
 **Q: What should I do if the kernel comparison result is too large or the comparison is too slow for NPU-to-NPU comparison?**
 A: You can configure `--use_kernel_type` to use `op_statistic.csv` for comparison. This outputs simplified results and reduces comparison time.
+
+See [File size limits](file_size_limits.md) for defaults, independent configuration, and oversized input behavior.
