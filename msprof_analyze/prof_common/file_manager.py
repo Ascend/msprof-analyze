@@ -22,7 +22,7 @@ import yaml
 from msprof_analyze.prof_common.constant import Constant
 from msprof_analyze.prof_common.logger import get_logger
 from msprof_analyze.prof_common.path_manager import PathManager
-from msprof_analyze.prof_common.file_size import check_file_size
+from msprof_analyze.prof_common.file_size import FileSizeError, check_file_size
 
 logger = get_logger()
 
@@ -285,7 +285,11 @@ def check_db_path_valid(path: str, is_create: bool = False, max_size: int = None
     if os.path.islink(path):
         logger.warning('The db file path: %s is link. Please check the path', path)
     if not is_create and os.path.exists(path):
-        check_file_size(path, max_size=max_size)
+        try:
+            check_file_size(path, max_size=max_size)
+        except FileSizeError as error:
+            logger.error('%s, skip this database.', error)
+            return False
     if not is_create and os.path.exists(path) and os.path.getsize(path) > 0:
         if not FileManager._is_valid_sqlite_file(path):
             logger.warning('The db file: %s is corrupted (invalid SQLite header), skip it.', path)
