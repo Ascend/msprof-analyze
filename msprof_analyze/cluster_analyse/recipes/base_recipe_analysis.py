@@ -36,6 +36,9 @@ logger = get_logger()
 
 class BaseRecipeAnalysis(ABC):
     UNIT = "Us"
+    # Whether TEXT (trace_view.json only, without a profiler DB) input is supported.
+    # Defaults to False; DB-dependent recipes are unaffected, JSON-only recipes override it to True.
+    supports_text_input = False
     DB_UNIT = "Ns"
     RANK_LIST = "rank_list"
     TP_SIZE = "tensor_model_parallel_size"

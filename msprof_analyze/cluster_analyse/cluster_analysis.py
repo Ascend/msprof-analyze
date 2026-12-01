@@ -144,7 +144,11 @@ class Interface:
             AnalysisFacade(params).cluster_analyze()
             logger.info("The cluster analysis result file has been generated: %s", self.cluster_analysis_output_path)
         elif data_type == Constant.TEXT:
-            logger.error("The current analysis node only supports DB as input data. Please check.")
+            if not AnalysisFacade.supports_text_input(self.analysis_mode):
+                logger.error("The current analysis node only supports DB as input data. Please check.")
+                return
+            FileManager.create_output_dir(self.cluster_analysis_output_path, is_overwrite=True)
+            AnalysisFacade(params).recipe_analyze()
         else:
             FileManager.create_output_dir(self.cluster_analysis_output_path, is_overwrite=True)
             AnalysisFacade(params).recipe_analyze()
