@@ -22,7 +22,7 @@ import yaml
 from msprof_analyze.prof_common.constant import Constant
 from msprof_analyze.prof_common.logger import get_logger
 from msprof_analyze.prof_common.path_manager import PathManager
-from msprof_analyze.prof_common.additional_args_manager import AdditionalArgsManager
+from msprof_analyze.prof_common.file_size import check_file_size
 
 logger = get_logger()
 
@@ -118,19 +118,11 @@ class FileManager:
     def read_json_file(cls, file_path: str) -> dict:
         PathManager.check_input_file_path(file_path)
         base_name = os.path.basename(file_path)
-        file_size = os.path.getsize(file_path)
         result_data = {}
         if cls._is_empty_file(file_path):
             logger.warning("Empty file detected, skip: %s", file_path)
             return result_data
-        if not AdditionalArgsManager().force and file_size > Constant.MAX_JSON_SIZE:
-            logger.warning(
-                "The file(%s) size is %s Byte, exceeds the preset max value. %s",
-                file_path,
-                file_size,
-                Constant.FORCE_BYPASSES_SECURITY,
-            )
-            return result_data
+        check_file_size(file_path)
         try:
             with open(file_path, "r", encoding="utf-8") as json_file:
                 result_data = json.loads(json_file.read())
@@ -146,18 +138,10 @@ class FileManager:
     def read_csv_file(cls, file_path: str, class_bean: any = None) -> list:
         PathManager.check_input_file_path(file_path)
         result_data = []
-        file_size = os.path.getsize(file_path)
         if cls._is_empty_file(file_path):
             logger.warning("Empty file detected, skip: %s", file_path)
             return result_data
-        if not AdditionalArgsManager().force and file_size > Constant.MAX_CSV_SIZE:
-            logger.warning(
-                "The file(%s) size is %s Byte, exceeds the preset max value. %s",
-                file_path,
-                file_size,
-                Constant.FORCE_BYPASSES_SECURITY,
-            )
-            return result_data
+        check_file_size(file_path)
         if not cls._is_valid_csv_file(file_path):
             logger.warning("Corrupted CSV file detected, skip: %s", file_path)
             return result_data
@@ -184,18 +168,11 @@ class FileManager:
     def read_yaml_file(cls, file_path: str) -> dict:
         PathManager.check_input_file_path(file_path)
         base_name = os.path.basename(file_path)
-        file_size = os.path.getsize(file_path)
         result_data = {}
         if cls._is_empty_file(file_path):
             logger.warning("Empty file detected, skip: %s", file_path)
             return result_data
-        if not AdditionalArgsManager().force and file_size > Constant.MAX_JSON_SIZE:
-            logger.warning(
-                "The file(%s) size exceeds the preset max value. %s, skip it.",
-                base_name,
-                Constant.FORCE_BYPASSES_SECURITY,
-            )
-            return result_data
+        check_file_size(file_path)
         try:
             with open(file_path, "r", encoding="utf-8") as yaml_file:
                 result_data = yaml.safe_load(yaml_file)
@@ -211,18 +188,11 @@ class FileManager:
     def read_common_file(cls, file_path: str) -> str:
         PathManager.check_input_file_path(file_path)
         base_name = os.path.basename(file_path)
-        file_size = os.path.getsize(file_path)
         result_data = ""
         if cls._is_empty_file(file_path):
             logger.warning("Empty file detected, skip: %s", file_path)
             return result_data
-        if not AdditionalArgsManager().force and file_size > Constant.MAX_COMMON_SIZE:
-            logger.warning(
-                "The file(%s) size exceeds the preset max value. %s, skip it.",
-                base_name,
-                Constant.FORCE_BYPASSES_SECURITY,
-            )
-            return result_data
+        check_file_size(file_path, text=True)
         try:
             with open(file_path, 'r', encoding="utf-8") as f:
                 content = f.read()
@@ -308,26 +278,14 @@ class FileManager:
 
     @classmethod
     def check_file_size(cls, file_path):
-        suffix = os.path.splitext(file_path)
-        base_name = os.path.join(file_path)
-        if suffix[1] == Constant.CSV_SUFFIX:
-            limit_size = Constant.MAX_CSV_SIZE
-        else:
-            limit_size = Constant.MAX_JSON_SIZE
-        file_size = os.path.getsize(file_path)
-        if not AdditionalArgsManager().force and file_size > limit_size:
-            raise RuntimeError(
-                f"The file({base_name}) size exceeds the preset max value. {Constant.FORCE_BYPASSES_SECURITY}"
-            )
+        PathManager.check_file_size(file_path)
 
 
-def check_db_path_valid(path: str, is_create: bool = False, max_size: int = Constant.MAX_READ_DB_FILE_BYTES) -> bool:
+def check_db_path_valid(path: str, is_create: bool = False, max_size: int = None) -> bool:
     if os.path.islink(path):
         logger.warning('The db file path: %s is link. Please check the path', path)
-    if not is_create and os.path.exists(path) and os.path.getsize(path) > max_size:
-        if not AdditionalArgsManager().force:
-            logger.error('The db file: %s is too large to read. Please check the file', path)
-            return False
+    if not is_create and os.path.exists(path):
+        check_file_size(path, max_size=max_size)
     if not is_create and os.path.exists(path) and os.path.getsize(path) > 0:
         if not FileManager._is_valid_sqlite_file(path):
             logger.warning('The db file: %s is corrupted (invalid SQLite header), skip it.', path)

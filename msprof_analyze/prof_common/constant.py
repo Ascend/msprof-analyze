@@ -23,7 +23,7 @@ class Constant:
     MODE = "mode"
     CONTEXT_SETTINGS = dict(help_option_names=['-h', '--help'], max_content_width=160)
 
-    MAX_FILE_SIZE_5_GB = 1024 * 1024 * 1024 * 5
+    MAX_DATA_FILE_SIZE = 50 * 1024**3
 
     MODULE_EVENT = "module_event"
     CPU_OP_EVENT = "op_event"
@@ -54,12 +54,12 @@ class Constant:
     # file authority
     FILE_AUTHORITY = 0o640
     DIR_AUTHORITY = 0o750
-    MAX_JSON_SIZE = 1024 * 1024 * 1024 * 10
-    MAX_CSV_SIZE = 1024 * 1024 * 1024 * 5
-    MAX_COMMON_SIZE = 1024 * 1024 * 1024
+    MAX_JSON_SIZE = MAX_DATA_FILE_SIZE
+    MAX_CSV_SIZE = MAX_DATA_FILE_SIZE
+    MAX_COMMON_SIZE = 10 * 1024**3
     MAX_TRACE_SIZE = 1024 * 1024 * 1024 * 5
     MAX_PATH_LENGTH = 4096
-    MAX_READ_DB_FILE_BYTES = 1024 * 1024 * 1024 * 20
+    MAX_READ_DB_FILE_BYTES = MAX_DATA_FILE_SIZE
 
     # communication
     P2P = "p2p"

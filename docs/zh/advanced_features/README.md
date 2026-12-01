@@ -133,7 +133,7 @@ msprof-analyze分析特性的输出交付件详细内容请参见[recipe结果�
 | --output_path或-o     | 可选     | 自定义输出路径，运行分析脚本之后会在该目录下自动创建cluster_analysis_output文件夹，保存分析数据。                                                                                                                                           |
 | --mode或-m            | 必选     | 分析能力选项，取值详见[分析能力参数](#511-分析能力参数)表。                                                                                  |
 | --export_type         | 可选     | 输出文件类型。取值为db（.db格式文件）、notebook（Jupyter Notebook文件）、text（泛指json/csv/excel等文本格式文件），默认值为db。                                                                                                                               |
-| --force               | 可选     | 强制执行，用户对force行为负责，配置后可强制跳过如下情况：<br/>&#8226; 指定的目录、文件的用户属主不属于当前用户，忽略属主判断直接执行。<br/>&#8226; csv文件大于5GB、json文件大于10GB、db文件大于8GB，忽略文件过大判断直接执行。<br/>&#8226; 指定的目录、文件的读写权限，忽略权限判断直接执行。<br/>配置该参数表示开启强制执行，默认未配置表示关闭。 |
+| --force               | 可选     | 强制执行，用户对force行为负责，配置后可强制跳过如下情况：<br/>&#8226; 指定的目录、文件的用户属主不属于当前用户，忽略属主判断直接执行。<br/>&#8226; csv文件大于50 GiB、json文件大于50 GiB、db文件大于50 GiB，忽略文件过大判断直接执行。<br/>&#8226; 指定的目录、文件的读写权限，忽略权限判断直接执行。<br/>配置该参数表示开启强制执行，默认未配置表示关闭。 |
 | --parallel_mode       | 可选     | 设置收集多卡、多节点db数据时的并发方式。取值为concurrent（使用concurrent.futures进程池实现并发）。                                                                                                                                       |
 | --version 或 -V     | 可选 | 查看版本号。                   |
 | --help 或 -h     | 可选 | 命令行参数帮助信息。                   |
@@ -148,3 +148,5 @@ msprof-analyze分析特性的输出交付件详细内容请参见[recipe结果�
 | --top_num             | 可选     | 设置TopN耗时的通信算子的数量，默认值为15，配置示例：--top_num 20。 | `hccl_sum` |
 | --exclude_op_name    | 可选     | 控制compute_op_sum结果是否包含op_name，示例：--exclude_op_name，后面不需要跟参数。 | `compute_op_sum` |
 | --bp                 | 可选     | 要对比的标杆集群数据，示例：--bp {bp_cluster_profiling_path}，表示profiling_path和bp_cluster_profiling_path的数据进行对比。 | `cluster_time_compare_summary` |
+
+文件大小的默认阈值、独立配置方法及超限行为见[文件大小限制](../user_guide/file_size_limits.md)。

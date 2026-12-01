@@ -323,7 +323,7 @@ msprof-analyze compare -d [profiling_path] -bp [benchmark_profiling_path] --outp
 
 | 参数 | 可选/必选 | 说明 | TorchNPU支持 | MindSpore支持 |
 | --- | --- | --- | --- | --- |
-| --force | 可选 | 强制执行compare。配置后可强制跳过如下情况：指定的目录、文件的用户属主不属于当前用户，忽略属主判断直接执行；csv文件大于5GB、json文件大于10GB、db文件大于8GB，忽略文件过大判断直接执行。配置该参数表示开启强制执行，默认未配置表示关闭。 | 是 | 是 |
+| --force | 可选 | 强制执行compare。配置后可强制跳过如下情况：指定的目录、文件的用户属主不属于当前用户，忽略属主判断直接执行；csv文件大于50 GiB、json文件大于50 GiB、db文件大于50 GiB，忽略文件过大判断直接执行。配置该参数表示开启强制执行，默认未配置表示关闭。 | 是 | 是 |
 | --debug | 可选 | 工具执行报错时可打开此开关，日志将输出DEBUG级别信息，便于定位问题。配置该参数表示开启Debug，默认未配置表示关闭。 | 是 | 是 |
 | `-h`或`--help` | 可选 | 在需要查询当前命令附属子命令或相关参数时，给出帮助建议。 | 是 | 是 |
 
@@ -631,3 +631,5 @@ A：可配置--gpu_flow_cat。使用chrome://tracing打开GPU的json，在右上
 
 **Q：NPU与NPU比对时kernel结果太大或比对较慢怎么办？**
 A：可配置`--use_kernel_type`，使用op_statistic.csv进行比对，输出简化结果并减少比对时间。
+
+文件大小的默认阈值、独立配置方法及超限行为见[文件大小限制](file_size_limits.md)。

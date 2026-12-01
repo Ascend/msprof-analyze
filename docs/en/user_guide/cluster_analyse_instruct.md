@@ -134,7 +134,7 @@ python3 cluster_analysis.py -d <profiling_path> [-m mode] [-o output_path] [--ag
 | `--output_path` or `-o` | Optional | Specifies a custom output path. After the analysis command is run, the `cluster_analysis_output` folder is automatically created in this directory to save the analysis data. |
 | `--mode` or `-m` | Optional | Specifies the data parsing mode. For details about the available values, see the **Arguments for `--mode`** table. |
 | `--agent` | Optional | Outputs the analysis results in JSON format to standard output. Specifying this option enables this function. If this option is not specified, this function is disabled by default. |
-| `--force` | Optional | Forcibly executes `cluster`. Specifying this option forcibly skips the following checks:<br>• Ownership check: Proceed even if the current user is not the owner of the specified directory or files.<br>• File size check: Proceed even if a CSV file exceeds 5 GB, a JSON file exceeds 10 GB, or a DB file exceeds 8 GB.<br>• Permission check: Proceed even if the read or write permissions of the specified directory or file do not meet the validation requirements.<br>Specifying this option enables forced execution, which is disabled if this option is not specified. |
+| `--force` | Optional | Forcibly executes `cluster`. Specifying this option forcibly skips the following checks:<br>• Ownership check: Proceed even if the current user is not the owner of the specified directory or files.<br>• File size check: Proceed even if a CSV file exceeds 50 GiB, a JSON file exceeds 50 GiB, or a DB file exceeds 50 GiB.<br>• Permission check: Proceed even if the read or write permissions of the specified directory or file do not meet the validation requirements.<br>Specifying this option enables forced execution, which is disabled if this option is not specified. |
 
 **Arguments for `--mode`**
 
@@ -361,3 +361,5 @@ Unavailable `transit_time`, `wait_time`, `synchronization_time`, and `idle_time`
 | `bandwidth` | Link bandwidth, in GB/s |
 | `transport_type` | Link type |
 | `op_name` | Name of the operation corresponding to the communication operator or link |
+
+See [File size limits](file_size_limits.md) for defaults, independent configuration, and oversized input behavior.
