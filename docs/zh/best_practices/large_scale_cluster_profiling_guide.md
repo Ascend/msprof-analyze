@@ -35,9 +35,9 @@
 | AI Core 性能指标（PM） | `aic_metrics=AiCMetrics.AiCoreNone`，`l2_cache=False`                                | 关闭性能计数器和 L2 Cache 指标采集                                                     |
 | 其他配置             | `with_stack=False`，`profile_memory=False`，`record_shapes=False`                     | 关闭调用栈、内存、框架层的Shape采集，减小性能膨胀和文件大小                                           |
 
-以上参数为`torch_npu.profiler`系列接口参数，详细介绍请参见[Ascend PyTorch调优工具](https://gitcode.com/Ascend/pytorch/blob/master/docs/zh/developer_notes/ascend_pytorch_profiler_user_guide.md)。
+以上参数为`torch_npu.profiler`系列接口参数，详细介绍请参见[Ascend PyTorch调优工具](https://gitcode.com/Ascend/pytorch/blob/v2.15.0-26.3.0/docs/zh/developer_notes/ascend_pytorch_profiler_user_guide.md)。
 
-采集参数与版本相关，版本配套关系请参见[版本说明](https://gitcode.com/Ascend/release-management/blob/master/MindStudio/master/release_notes.md)。
+采集参数与版本相关，版本配套关系请参见[版本说明](https://gitcode.com/Ascend/release-management/blob/master/MindStudio/26.3.0/release_notes.md)。
 
 ### 3.3 采集方式选择
 
@@ -190,7 +190,7 @@ StepTraceTimeAnalysis completed
 
 ### 3.6 可视化分析
 
-使用 MindStudio Insight 工具进行性能数据可视化分析，详细分析方法请参见[模型调优深入分析](https://www.hiascend.com/document/detail/zh/mindstudio/latest/practicalcases/GeneralPerformanceIssue/docs/zh/best_practices/general_performance_issue_troubleshooting_guide/performance_tool_usage.md#%E6%A8%A1%E5%9E%8B%E8%B0%83%E4%BC%98%E6%B7%B1%E5%85%A5%E5%88%86%E6%9E%90mindstudio-insight)。
+使用 MindStudio Insight 工具进行性能数据可视化分析，详细分析方法请参见[模型调优深入分析](https://gitcode.com/Ascend/mstt/blob/26.3.0/docs/zh/best_practices/general_performance_issue_troubleshooting_guide/performance_tool_usage.md#%E6%A8%A1%E5%9E%8B%E8%B0%83%E4%BC%98%E6%B7%B1%E5%85%A5%E5%88%86%E6%9E%90mindstudio-insight)。
 
 针对超大集群场景的分析思路如下：
 
