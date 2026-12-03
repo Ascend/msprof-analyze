@@ -16,6 +16,7 @@
 import unittest
 
 from msprof_analyze.cluster_analyse.cluster_utils.parallel_strategy_calculator import ParallelStrategyCalculator
+from msprof_analyze.prof_common.constant import Constant
 
 
 class TestParallelStrategyCalculator(unittest.TestCase):
@@ -59,3 +60,33 @@ class TestParallelStrategyCalculator(unittest.TestCase):
         ]
         res = calculator.run()
         self.assertEqual(res, expected_res)
+
+    def test_parallel_strategy_calculator_should_raise_runtime_error_when_world_size_exceeds_limit(self):
+        with self.assertRaises(RuntimeError):
+            ParallelStrategyCalculator(
+                world_size=Constant.MAX_WORLD_SIZE + 1,
+                tensor_model_parallel_size=1,
+                pipeline_model_parallel_size=1,
+                data_parallel_size=Constant.MAX_WORLD_SIZE + 1,
+                context_parallel_size=1,
+                expert_model_parallel_size=1)
+
+    def test_parallel_strategy_calculator_should_raise_runtime_error_when_context_parallel_size_exceeds_limit(self):
+        with self.assertRaises(RuntimeError):
+            ParallelStrategyCalculator(
+                world_size=1,
+                tensor_model_parallel_size=1,
+                pipeline_model_parallel_size=1,
+                data_parallel_size=1,
+                context_parallel_size=Constant.MAX_WORLD_SIZE + 1,
+                expert_model_parallel_size=1)
+
+    def test_parallel_strategy_calculator_should_raise_runtime_error_when_world_size_times_cp_exceeds_limit(self):
+        with self.assertRaises(RuntimeError):
+            ParallelStrategyCalculator(
+                world_size=2,
+                tensor_model_parallel_size=1,
+                pipeline_model_parallel_size=1,
+                data_parallel_size=2,
+                context_parallel_size=Constant.MAX_WORLD_SIZE,
+                expert_model_parallel_size=1)
