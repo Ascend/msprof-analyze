@@ -46,6 +46,10 @@ from msprof_analyze.prof_common.path_manager import PathManager
 from msprof_analyze.prof_common.file_manager import FileManager
 from msprof_analyze.prof_common.utils import SafeConfigReader
 
+# Fixed project address: never read the git remote here, because CI remotes may
+# embed build credentials that would leak through `msprof-analyze -V`.
+REPO_URL = 'https://gitcode.com/Ascend/msprof-analyze'
+
 sections = {'URL': ['msprof_analyze_url'], 'EMAIL': ['ms_email']}
 
 requires = FileManager.read_common_file('requirements/build.txt').splitlines()
@@ -74,9 +78,6 @@ def _git_output(*args):
 def _generate_buildinfo():
     buildinfo_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'msprof_analyze', '__buildinfo__.py')
     commit = _git_output('rev-parse', '--short=7', 'HEAD') or 'unknown'
-    repo = _git_output('remote', 'get-url', 'origin')
-    if repo.endswith('.git'):
-        repo = repo[:-4]
     build_date = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
     content = (
         '# -*- coding: utf-8 -*-\n'
@@ -85,7 +86,7 @@ def _generate_buildinfo():
         'COMMIT = {!r}\n'
         'BUILD_DATE = {!r}\n'
         'REPO = {!r}\n'
-    ).format(version, commit, build_date, repo or 'unknown')
+    ).format(version, commit, build_date, REPO_URL)
     with open(buildinfo_path, 'w', encoding='utf-8') as f:
         f.write(content)
 
