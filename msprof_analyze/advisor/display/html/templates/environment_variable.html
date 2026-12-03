@@ -10,8 +10,8 @@
             <tr>
                 {% for row in result.get("data") %}
                 <tr>
-                    {% for value in row %}
-                    <td>{{ value|safe }}</td>
+                    {% for cell in row %}
+                    <td>{% if loop.index0 in (2, 3) %}{{ cell|safe }}{% else %}{{ cell }}{% endif %}</td>
                     {% endfor %}
                 </tr>
                 {% endfor %}
