@@ -16,7 +16,7 @@
 pip install msprof-analyze
 ```
 
-使用`pip install msprof-analyze==版本号`可安装指定版本的包，使用采集性能数据对应的CANN版本号即可。
+使用`pip install msprof-analyze==版本号`可安装指定版本的包，使用与采集性能数据所用 CANN 版本配套的工具版本号，参见《[版本说明](https://gitcode.com/Ascend/release-management/blob/master/MindStudio/master/release_notes.md)》配套关系。
 
 如不清楚版本号可不指定，使用最新程序包。
 

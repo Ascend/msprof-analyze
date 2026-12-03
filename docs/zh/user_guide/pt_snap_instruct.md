@@ -1,5 +1,7 @@
 # 内存快照分析
 
+本文档介绍msprof-analyze的pt-snap子命令对PyTorch/TorchNPU内存快照的离线分析能力，涵盖快照导入、分片解析、峰值与未释放内存查询以及调用栈内存树报告的生成，适用于需要定位内存高占用事件、分析未释放内存的开发者。
+
 ## 1. 简介
 
 msprof-analyze 通过 `pt-snap` 子命令提供 PyTorch / TorchNPU 内存快照的离线分析能力，同时提供 Python API，无需单独安装快照分析工具。
@@ -19,8 +21,8 @@ msprof-analyze 通过 `pt-snap` 子命令提供 PyTorch / TorchNPU 内存快照�
 
 尚未采集快照时，请根据运行设备参考以下指南，在目标业务阶段记录内存分配历史并导出快照：
 
-- GPU / PyTorch：参见 [PyTorch 内存快照采集指南](https://docs.pytorch.org/docs/stable/torch_cuda_memory.html)。
-- 昇腾 NPU / TorchNPU：参见 [Ascend PyTorch 内存快照指南](https://gitcode.com/Ascend/pytorch/blob/master/docs/zh/developer_notes/memory_management/memory_snapshot.md)。
+- GPU / PyTorch：参见 [PyTorch内存快照采集指南](https://docs.pytorch.org/docs/stable/torch_cuda_memory.html)。
+- 昇腾 NPU / TorchNPU：参见 [Ascend PyTorch内存快照指南](https://gitcode.com/Ascend/pytorch/blob/master/docs/zh/developer_notes/memory_management/memory_snapshot.md)。
 
 ### 2.1 分片解析并使用 MindStudio Insight 打开
 
@@ -34,7 +36,7 @@ msprof-analyze pt-snap import snapshot.pkl --events-per-slice 500000 --format ms
 
 1. 执行上述命令，默认在原始快照旁生成 `snapshot.pkl.msinsight` 目录。`--events-per-slice 500000` 表示每个设备按每片 500000 个真实事件进行分片，`--format msinsight` 指定 MindStudio Insight 可读取的输出格式。
 2. 在 MindStudio Insight 中打开生成的 `snapshot.pkl.msinsight` 完整目录，即可对分片解析结果进行可视化分析，无需在界面中重新解析原始 pickle 快照。
-3. 移动解析结果或复制到可视化分析环境时，保留目录中的 `manifest.json`、分片数据库及其它文件，并保持原有目录结构。
+3. 移动解析结果或复制到可视化分析环境时，保留目录中的 `manifest.json`、分片数据库及其他文件，并保持原有目录结构。
 
 可用 `--output-dir analysis-output` 指定输出父目录，用 `--device 0` 只解析指定设备。分片解析仍需完整加载原始 pickle，应预留足够内存。
 
