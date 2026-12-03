@@ -60,6 +60,7 @@ class Constant:
     MAX_TRACE_SIZE = 1024 * 1024 * 1024 * 5
     MAX_PATH_LENGTH = 4096
     MAX_READ_DB_FILE_BYTES = MAX_DATA_FILE_SIZE
+    MAX_WORLD_SIZE = 1024 * 1024
 
     # communication
     P2P = "p2p"

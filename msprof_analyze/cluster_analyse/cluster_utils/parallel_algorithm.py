@@ -15,6 +15,7 @@
 # -------------------------------------------------------------------------
 from abc import ABC, abstractmethod
 
+from msprof_analyze.prof_common.constant import Constant
 from msprof_analyze.prof_common.logger import get_logger
 
 logger = get_logger()
@@ -50,6 +51,10 @@ class MegatronAlgorithm(ParallelAlgorithm):
             raise RuntimeError("expert_model_parallel_size must be int type.")
         if not isinstance(context_parallel_size, int):
             raise RuntimeError("context_parallel_size must be int type.")
+        if world_size <= 0 or world_size > Constant.MAX_WORLD_SIZE:
+            raise RuntimeError(
+                f"world_size must be in range (0, {Constant.MAX_WORLD_SIZE}], but got world_size = {world_size}."
+            )
         # Check for zero and adjust parallel sizes to avoid division by zero
         if tensor_model_parallel_size == 0:
             tensor_model_parallel_size = 1
@@ -66,6 +71,26 @@ class MegatronAlgorithm(ParallelAlgorithm):
         if expert_model_parallel_size == 0:
             expert_model_parallel_size = 1
             logger.error("expert_model_parallel_size cannot be 0 and has been set to 1 to continue.")
+
+        if context_parallel_size == 0:
+            context_parallel_size = 1
+            logger.error("context_parallel_size cannot be 0 and has been set to 1 to continue.")
+
+        for name, value in (
+            ("tensor_model_parallel_size", tensor_model_parallel_size),
+            ("pipeline_model_parallel_size", pipeline_model_parallel_size),
+            ("data_parallel_size", data_parallel_size),
+            ("context_parallel_size", context_parallel_size),
+            ("expert_model_parallel_size", expert_model_parallel_size),
+        ):
+            if value > Constant.MAX_WORLD_SIZE:
+                raise RuntimeError(f"{name} must be in range (0, {Constant.MAX_WORLD_SIZE}], but got {name} = {value}.")
+
+        if world_size * context_parallel_size > Constant.MAX_WORLD_SIZE:
+            raise RuntimeError(
+                f"world_size * context_parallel_size must not exceed {Constant.MAX_WORLD_SIZE}, "
+                f"but got world_size = {world_size}, context_parallel_size = {context_parallel_size}."
+            )
 
         if data_parallel_size % expert_model_parallel_size != 0:
             raise RuntimeError(
