@@ -1,3 +1,4 @@
+#!/bin/bash
 # -------------------------------------------------------------------------
 # This file is part of the MindStudio project.
 # Copyright (c) 2026 Huawei Technologies Co.,Ltd.
@@ -14,7 +15,6 @@
 # See the Mulan PSL v2 for more details.
 # -------------------------------------------------------------------------
 
-#!/bin/bash
 set -e
 CUR_DIR=$(dirname $(readlink -f $0))
 TOP_DIR=${CUR_DIR}

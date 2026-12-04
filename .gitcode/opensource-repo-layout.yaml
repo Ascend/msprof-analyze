@@ -1,0 +1,62 @@
+project: Ascend/msprof-analyze
+version: '1.0'
+
+directories:
+  # ---------- 测试代码 ----------
+  - path: ./test/
+    type: test
+  - path: ./components/pt_snap/test/
+    type: test
+
+  # ---------- 文档 ----------
+  - path: ./docs/
+    type: docs
+
+  # ---------- 构建与检查配置 ----------
+  - path: ./pre-commit/
+    type: build
+  - path: ./requirements/
+    type: build
+  - path: ./config/
+    type: build
+  - path: ./.devcontainer/
+    type: build
+  - path: ./.gitcode/
+    type: build
+  - path: ./.vscode/
+    type: build
+
+files:
+  # ---------- 版权声明模板 ----------
+  - path: ./.gitcode/copyright-template.txt
+    type: copyright-template
+
+  # ---------- 许可证与声明 ----------
+  - path: ./LICENSE
+    type: license
+  - path: ./Third_Party_Open_Source_Software_Notice
+    type: notice
+
+  # ---------- 说明与维护者 ----------
+  - path: ./README.md
+    type: readme
+  - path: ./README_EN.md
+    type: readme
+  - path: ./OWNERS
+    type: maintainers
+
+  # ---------- 构建元数据 ----------
+  - path: ./MANIFEST.in
+    type: build-manifest
+  - path: ./setup.cfg
+    type: build-manifest
+  - path: ./requirements.txt
+    type: build-manifest
+  - path: ./version.txt
+    type: build-manifest
+
+  # ---------- 合规/仓库配置 ----------
+  - path: ./.gitignore
+    type: compliance-config
+  - path: ./.pre-commit-config.yaml
+    type: compliance-config
