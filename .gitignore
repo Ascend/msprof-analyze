@@ -156,6 +156,7 @@ test/test_cluster_time_compare_summary/
 
 # Build artifacts
 /artifacts/
+msprof_analyze/__buildinfo__.py
 
 # Cache directories
 .ruff_cache/
