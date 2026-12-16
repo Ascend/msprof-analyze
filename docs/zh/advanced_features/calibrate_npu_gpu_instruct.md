@@ -4,12 +4,12 @@
 
 ## 1. 简介
 
-NPU 和 GPU 性能数据拆解比对（`calibrate_npu_gpu`）是 msprof-analyze 提供的用于自动对比 NPU 和 GPU 的性能数据，帮助用户进行跨平台的性能校准和瓶颈分析的功能。
+NPU和GPU性能数据拆解比对（`calibrate_npu_gpu`）是msprof-analyze提供的用于自动对比NPU和GPU的性能数据，帮助用户进行跨平台的性能校准和瓶颈分析的功能。
 
 该功能支持：
 
 * **跨平台分析**：支持GPU（NVIDIA）Nsys SQLite格式和NPU（Ascend）PyTorch Profiler DB格式的性能数据。
-* **模块匹配**：使用规则匹配和模糊匹配（Levenshtein 距离），自动对齐GPU和NPU的模块层次结构。
+* **模块匹配**：使用规则匹配和模糊匹配（Levenshtein距离），自动对齐GPU和NPU的模块层次结构。
 * **性能差异分析**：精确计算GPU与NPU在相同模块下的时间比例，识别性能退化点。
 * **可视化报告**：生成Excel格式的对比报告。
 
@@ -64,7 +64,7 @@ NPU 和 GPU 性能数据拆解比对（`calibrate_npu_gpu`）是 msprof-analyze 
 
    对于NPU（Ascend）平台，需要使用PyTorch Profiler采集性能数据，并确保开启`mstx`打点功能，具体请参见《[Ascend PyTorch调优工具](https://gitcode.com/Ascend/pytorch/blob/master/docs/zh/developer_notes/ascend_pytorch_profiler_user_guide.md)》。
 
-   以下脚本展示如何采集vLLM 推理的NPU性能数据，执行以下脚本前，须先完成[vllm bench latency 脚本修改](#51-vllm-bench-latency脚本修改)。
+   以下脚本展示如何采集vLLM推理的NPU性能数据，执行以下脚本前，须先完成[vllm bench latency脚本修改](#51-vllm-bench-latency脚本修改)。
 
    ```bash
    #!/bin/bash
@@ -132,7 +132,7 @@ msprof-analyze cluster -m calibrate_npu_gpu --profiling_path <npu_profile_path> 
 | --baseline_profiling_path   | 必选      | GPU 性能数据文件路径。                                       |
 | -o               | 可选      | 分析结果输出路径，默认输出在 --profiling_path 参数指定的目录下。                       |
 | --export_type               | 可选      | 输出文件类型，可选db或text，默认为db。                    |
-| --fuzzy_threshold           | 可选      | NPU&GPU module name fuzzy匹配的阈值，默认为`0.8`。         |
+| --fuzzy_threshold           | 可选      | NPU&GPU module name fuzzy匹配的阈值，取值范围0~1，取值越大表示模块名相似度要求越严格，默认为`0.8`。         |
 | --dump_intermediate_results | 可选      | 保存中间分析结果（GPU/NPU profile 分析结果），内容保存在 `{platform}_report_{rank_id}.xlsx` 文件中。默认未配置本参数，表示不保存中间分析结果。 |
 
 **使用示例**
@@ -161,25 +161,25 @@ msprof-analyze cluster -m calibrate_npu_gpu \
 
 | 字段 | 说明                               |
 |------|----------------------------------|
-| (GPU) Parent Module | GPU 侧的父模块名称                      |
-| (GPU) Module | GPU 侧的模块名称                       |
-| (NPU) Parent Module | NPU 侧的父模块名称                      |
-| (NPU) Module | NPU 侧的模块名称                       |
+| (GPU) Parent Module | GPU侧的父模块名称                      |
+| (GPU) Module | GPU侧的模块名称                       |
+| (NPU) Parent Module | NPU侧的父模块名称                      |
+| (NPU) Module | NPU侧的模块名称                       |
 | Match Type | 匹配类型：`rule`（规则匹配）或 `fuzzy`（模糊匹配） |
-| (GPU) Op Name | GPU 侧的算子名称列表                     |
-| (GPU) Op Count | GPU 侧算子出现次数                      |
-| (GPU) Kernel List | GPU 侧的 Kernel 名称列表               |
-| (GPU) Total Kernel Duration(us) | GPU 侧总执行时间，单位us             |
-| (GPU) Total Kernel Duration(%) | GPU 侧总执行时间占比                |
-| (GPU) Avg Kernel Duration(us) | GPU 侧平均执行时间，单位us             |
-| (NPU) Op Name | NPU 侧的算子名称列表                     |
-| (NPU) Op Count | NPU 侧算子出现次数                      |
-| (NPU) Kernel List | NPU 侧的 Kernel 名称列表               |
-| (NPU) Total Kernel Duration(us) | NPU 侧总执行时间，单位us              |
-| (NPU) Total Kernel Duration(%) | NPU 侧总执行时间占比                |
-| (NPU) Avg Kernel Duration(us) | NPU 侧平均执行时间，单位us             |
-| (NPU/GPU) Module Time Ratio | Module 级别的 NPU/GPU 耗时对比          |
-| (NPU-GPU,us) Module Time Diff | Module 级别的 NPU-GPU 耗时对比，单位us |
+| (GPU) Op Name | GPU侧的算子名称列表                     |
+| (GPU) Op Count | GPU侧算子出现次数                      |
+| (GPU) Kernel List | GPU侧的Kernel名称列表               |
+| (GPU) Total Kernel Duration(us) | GPU侧总执行时间，单位us             |
+| (GPU) Total Kernel Duration(%) | GPU侧总执行时间占比                |
+| (GPU) Avg Kernel Duration(us) | GPU侧平均执行时间，单位us             |
+| (NPU) Op Name | NPU侧的算子名称列表                     |
+| (NPU) Op Count | NPU侧算子出现次数                      |
+| (NPU) Kernel List | NPU侧的Kernel名称列表               |
+| (NPU) Total Kernel Duration(us) | NPU侧总执行时间，单位us              |
+| (NPU) Total Kernel Duration(%) | NPU侧总执行时间占比                |
+| (NPU) Avg Kernel Duration(us) | NPU侧平均执行时间，单位us             |
+| (NPU/GPU) Module Time Ratio | Module级别的NPU与GPU耗时比值          |
+| (NPU-GPU,us) Module Time Diff | Module级别的NPU-GPU耗时对比，单位us |
 
 ## 5. 附录
 
@@ -213,12 +213,11 @@ from vllm.sampling_params import BeamSearchParams
 # --- START OF INJECTION ---
 -import nvtx
 +import torch_npu
-+import torch.nn as nn
 import torch.cuda.profiler as cuda_profiler
 original_call = nn.Module.__call__
 
 def custom_call(self, *args, **kwargs):
-+   # 自定义调用方法，添加msTX打点
++   # 自定义调用方法，添加mstx打点
     module_name = self.__class__.__name__
 -    nvtx.push_range(module_name)
 +    mstx_id = torch_npu.npu.mstx.range_start(module_name, domain="Module")    # Module开始打点，设置domain为Module

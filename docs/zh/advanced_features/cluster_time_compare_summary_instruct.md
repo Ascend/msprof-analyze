@@ -34,7 +34,7 @@ msprof-analyze -m cluster_time_compare_summary -d <cluster_data> --bp <base_clus
 
 | 参数 | 可选/必选 | 说明                                                         |
 | ---- | --------- | ------------------------------------------------------------ |
-| -m   | 必选      | 设置为cluster_time_compare_summary，启动集群耗时细粒度比对。 |
+| -m   | 必选      | 设置为cluster_time_compare_summary，启动集群性能数据细粒度比对。 |
 | -d   | 必选      | 集群性能数据文件父目录路径。                                     |
 | --bp | 必选      | 基准集群性能数据文件父目录路径。                                 |
 | -o   | 可选      | 分析结果输出路径，默认输出在 -d 参数指定的目录下。                   |

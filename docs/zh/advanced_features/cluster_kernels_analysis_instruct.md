@@ -21,7 +21,7 @@ pip install plotly
 
 **数据准备**
 
-拷贝所有node上的性能数据到一个环境里，性能数据必须包含在node*目录下，例如当前集群场景为2机16卡，那么就是两个node分别有八个device，拷贝性能数据目录如下：
+拷贝所有node上的性能数据到一个环境里，性能数据必须包含在node*目录下，例如当前集群场景为2机16卡，那么就是两个node分别有八个Device，拷贝性能数据目录如下：
 
 ```bash
 ├── node0             # 可以是node0或node0_xxx，表示某个节点
@@ -49,7 +49,7 @@ pip install plotly
 **命令格式**
 
 ```bash
-python3 cluster_prof_info_analysis.py -d <data_path> -t <type> [-n <top_n>]
+python3 cluster_prof_info_analysis.py -d <data_path> [-t <type>] [-n <top_n>]
 ```
 
 **参数说明**
@@ -80,7 +80,7 @@ time和ratio表示AI Core和AI Vector Core算子性能指标中的耗时和占�
 
 以html文件展示TopN算子执行耗时和占比的箱线图。
 
-有TopN个算子就会有TopN个坐标系，每个坐标系表示一个算子的特性，以Task Duration(us)的方差从大到小从左向右、从上到下依次排序。
+有TopN个算子就会有TopN个坐标系，每个坐标系表示一个算子的特性，以Task Duration(us)的方差从大到小、从左向右、从上到下依次排序。
 
 - 横坐标：node_device表示第几个node的第几张卡，从小到大排序。
 - 纵坐标：时间。

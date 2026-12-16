@@ -1,5 +1,7 @@
 # 昇腾迁移融合算子API替换样例
 
+本文档介绍昇腾迁移中的融合算子API替换样例，涵盖优化器替换与亲和API替换两类场景的torch原生代码与torch_npu代码对照，适用于需要将torch原生API替换为NPU API以提升训练性能的用户。
+
 部分torch原生的API在下发和执行时会包括多个小算子，下发和执行耗时较长，可以通过替换成NPU API来使能融合算子，提升训练性能。
 
 TorchNPU API的功能和参数描述见[API列表](https://gitcode.com/Ascend/op-plugin/blob/master/docs/zh/custom_APIs/torch_npu/torch_npu_list.md)。
@@ -22,7 +24,7 @@ optimizer = torch.optim.AdamW(
 )
 ```
 
-torch_npu代码示例如下：
+TorchNPU代码示例如下：
 
 ```python
 import torch_npu
@@ -113,7 +115,7 @@ result = torch_npu.npu_confusion_transpose(data, (1, 0), (batch, height*channel*
 
 ### 2.3 torch_npu.npu_scaled_masked_softmax
 
-注意atten_mask和atten_scores张量最后一维的取值范围为32-8192，且必须为32的整数倍。
+注意mask和x张量最后一维的取值范围为32-8192，且必须为32的整数倍。
 
 torch原生代码示例如下：
 

@@ -1,5 +1,7 @@
 # 超大集群通信统计
 
+本文档介绍超大集群通信统计，使用cluster_statistic将各rank的通信明细汇总为通信耗时、传输指标和跨rank算子耗时统计，适用于需要比较各rank通信表现并定位慢卡的用户。
+
 ## 1. 简介
 
 `cluster_statistic` 适用于超大集群的通信分析。它将通信明细汇总为通信耗时、传输指标和跨 rank 的算子耗时统计，便于比较各 rank 的通信表现和定位慢卡。
@@ -35,7 +37,7 @@ msprof-analyze cluster -m cluster_statistic -d ./cluster_data -o ./statistic_out
 
 ## 5. 统计表字段
 
-### 5.1 `CommTimeStatistic`
+### 5.1 CommTimeStatistic
 
 | 字段 | 说明 |
 | --- | --- |
@@ -48,7 +50,7 @@ msprof-analyze cluster -m cluster_statistic -d ./cluster_data -o ./statistic_out
 | `comm_sync_time` | 通信算子同步耗时之和，单位为 ms。 |
 | `comm_free_time` | 通信算子内部空闲耗时之和，单位为 ms。 |
 
-### 5.2 `TransitStatistic`
+### 5.2 TransitStatistic
 
 | 字段 | 说明 |
 | --- | --- |
@@ -61,7 +63,7 @@ msprof-analyze cluster -m cluster_statistic -d ./cluster_data -o ./statistic_out
 | `bandwidth` | 汇总带宽，单位为 GB/s。传输耗时大于 0 时，取 `transit_size / transit_time`。 |
 | `package_distribution` | 按包大小升序排列的 JSON 数组。每项包含 `package_size`（包大小，单位为 MB）和 `count`（该包大小对应的传输次数）。 |
 
-### 5.3 `CommOpStatistic`
+### 5.3 CommOpStatistic
 
 | 字段 | 说明 |
 | --- | --- |

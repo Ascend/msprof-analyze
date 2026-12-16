@@ -10,7 +10,7 @@
 
 数据解析模式为communication_matrix、communication_time或all时均生成。
 
-A列： Step数，是采集性能数据时设置的，一般来说集群性能数据采集一个step足够，如果采集多个step，需要先筛选一下。
+A列： Step数，是采集性能数据时设置的，一般来说集群性能数据采集一个step足够，如果采集多个step，需要先筛选。
 
 B列： Type，主要分两种，rank和stage，和后面的index强相关，可以理解为一个是单卡rank，一个是rank group（PP并行的stage），如果type为stage，则后面D-K列信息为rank group下的最大值。
 
@@ -56,7 +56,7 @@ O列：TP Index，指集群数据按照并行策略切分后所属TP组的索引
 
 数据解析模式为communication_matrix或all时生成。
 
-直接打开json（vscode或json查看器），搜索"Total"，会有多个搜索结果，一般来说链路带宽信息的结构：
+直接打开json（VS Code或json查看器），搜索"Total"，会有多个搜索结果，一般来说链路带宽信息的结构：
 
 ```json
 {src_rank}-{dst_rank}: {
@@ -340,7 +340,7 @@ O列：TP Index，指集群数据按照并行策略切分后所属TP组的索引
 
 说明：
 
-基于db格式的集群性能数据，分析mstx打点数据的device侧耗时（不区分rank）。
+基于db格式的集群性能数据，分析mstx打点数据的Device侧耗时（不区分rank）。
 
 格式：
 
@@ -371,7 +371,7 @@ O列：TP Index，指集群数据按照并行策略切分后所属TP组的索引
 | Name                | TEXT    | mstx打点数据携带信息 |
 | FrameworkDurationNs | REAL    | 框架侧耗时 |
 | CannDurationNs      | REAL    | CANN层耗时 |
-| DeviceDurationNs    | REAL    | device侧耗时 |
+| DeviceDurationNs    | REAL    | Device侧耗时 |
 | Rank                | INTEGER | global rank |
 | StepId              | INTEGER | 迭代id |
 
@@ -593,7 +593,7 @@ O列：TP Index，指集群数据按照并行策略切分后所属TP组的索引
 
 ### 16.1 打点
 
-以DualpipeV2为例，找到前反向代码，在dualpipev_schedules.py里面添加如下代码（仅为示例，需要注意这段代码添加的位置）：
+以DualpipeV2为例，定位前反向代码，在dualpipev_schedules.py里面添加如下代码（仅为示例，需要注意这段代码添加的位置）：
 
 ```python
 import torch_npu
@@ -653,7 +653,7 @@ prof.add_metadata('pp_info', json.dumps(
 
 当profiler_level设为Level_none时，COMMUNICATION_OP这个表不存在，需要使用mstx2commop这个分析能力将通信内置打点转换为通信算子，这样就会生成这个表。PP流水图也可以显示send和recv。
 
-有了COMMUNICATION_OP这个表，需要使用分析能力p2p_pairing。这样PP流水图也可以显示send和recv的连线，但是这个能力需要level1及以上。
+有了COMMUNICATION_OP这个表，需要使用分析能力p2p_pairing。这样PP流水图也可以显示send和recv的连线，但是这个能力需要Level1及以上。
 
 ### 16.4 communication_group.json
 
@@ -663,23 +663,23 @@ prof.add_metadata('pp_info', json.dumps(
 
 - 数据解析模式为cann_api_sum时生成，保存在cluster_analysis_output/CannApiSum目录下。
 
-  可使用jupyter notebook工具或MindStudio Insight工具打开，主要展示集群API耗时信息。
+  可使用Jupyter Notebook工具或MindStudio Insight工具打开，主要展示集群API耗时信息。
 
 - 数据解析模式为compute_op_sum时生成，保存在cluster_analysis_output/ComputeOpSum目录下。
 
-  可使用jupyter notebook工具或MindStudio Insight工具打开，主要展示集群计算算子耗时分析（将集群所有计算算子进行汇总并以图表展示），集群Rank计算算子耗时分析（将每个Rank的计算算子进行各自汇总）。
+  可使用Jupyter Notebook工具或MindStudio Insight工具打开，主要展示集群计算算子耗时分析（将集群所有计算算子进行汇总并以图表展示），集群Rank计算算子耗时分析（将每个Rank的计算算子进行各自汇总）。
 
 - 数据解析模式为hccl_sum时生成，保存在cluster_analysis_output/HcclSum目录下。
 
-  可使用jupyter notebook工具或MindStudio Insight工具打开，主要展示集群通信算子耗时分析（将集群所有通信算子进行汇总并以图表展示），集群Rank通信算子耗时分析（将每个Rank的通信算子进行各自汇总）、Top通信算子信息展示。
+  可使用Jupyter Notebook工具或MindStudio Insight工具打开，主要展示集群通信算子耗时分析（将集群所有通信算子进行汇总并以图表展示）、集群Rank通信算子耗时分析（将每个Rank的通信算子进行各自汇总）、Top通信算子信息展示。
 
 - 数据解析模式为mstx_sum时生成，保存在cluster_analysis_output/MstxSum目录下。
 
-  可使用jupyter notebook工具或MindStudio Insight工具打开，主要展示集群场景mstx打点信息，分为框架侧、CANN侧和Device侧三部分的打点信息。
+  可使用Jupyter Notebook工具或MindStudio Insight工具打开，主要展示集群场景mstx打点信息，分为框架侧、CANN侧和device侧三部分的打点信息。
 
 - 数据解析模式为slow_link时生成，保存在cluster_analysis_output/SlowLink目录下。
 
-  可使用jupyter notebook工具或MindStudio Insight工具打开，主要展示集群场景异常慢链路数据分析（将集群所有链路进行汇总并以图表展示），集群慢链路汇总耗时分析（展示检测到可能存在慢链路的数据）。
+  可使用Jupyter Notebook工具或MindStudio Insight工具打开，主要展示集群场景异常慢链路数据分析（将集群所有链路进行汇总并以图表展示），集群慢链路汇总耗时分析（展示检测到可能存在慢链路的数据）。
 
 ## 17. export_summary
 
