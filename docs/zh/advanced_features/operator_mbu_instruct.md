@@ -143,7 +143,7 @@ access_bytes = Σ输入张量字节 + Σ输出张量字节
 MBU 计算公式如下：
 
 ```text
-achieved_bandwidth = access_bytes / kernel_duration(ns) * 1e-9)
+achieved_bandwidth = access_bytes / (kernel_duration(ns) * 1e-9)
 mbu = achieved_bandwidth / chip_peak_bandwidth
 ```
 

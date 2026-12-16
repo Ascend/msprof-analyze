@@ -65,7 +65,7 @@ source /dev/stdin <<< "$(dev_id=$(lspci -n -D | grep -o '19e5:d[0-9a-f]\{3\}' | 
 docker pull ${MY_STUDY_VAR_CANN_IMAGE}
 ```
 
-若因处于企业内网导致拉取失败，请参考 [第 3.1 节](#31-docker-镜像在隔离内网的获取方法) 的解决方案。
+若因处于企业内网导致拉取失败，请参考 [第 3.1 节](#31-docker镜像在隔离内网的获取方法) 的解决方案。
 
 #### 2.1.4 宿主机：下载容器启动脚本
 
@@ -93,7 +93,7 @@ cd ~ && curl -fLO --retry 3 https://inst.obs.cn-north-4.myhuaweicloud.com/env/ct
 
 若提示错误或出现容器选择界面，请返回 [第 2.1.2 节](#212-宿主机自动识别并配置镜像环境变量)，确认命令输出 `[PASS]`，再重新启动容器。
 
-#### 2.1.6 容器内：安装Python依赖和 msprof-analyze
+#### 2.1.6 容器内：安装Python依赖和msprof-analyze
 
 在容器内执行以下命令：
 
@@ -105,7 +105,7 @@ pip3 install https://gitcode.com/Ascend/pytorch/releases/download/v26.0.0-pytorc
 pip3 install -U msprof-analyze
 ```
 
-若因处于企业内网导致安装失败，请参考 [第 3.3 节](#33-离线安装-python-依赖和-msprof-analyze) 的解决方案。
+若因处于企业内网导致安装失败，请参考 [第 3.3 节](#33-离线安装python依赖和msprof-analyze) 的解决方案。
 
 #### 2.1.7 容器内：验证环境是否安装正确
 

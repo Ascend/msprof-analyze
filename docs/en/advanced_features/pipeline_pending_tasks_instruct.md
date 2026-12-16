@@ -10,7 +10,7 @@ In Ascend Profiling analysis, the number of pending tasks in the first-level pip
 
 **Environment Setup**
 
-Install `msprof-analyze`. For details, see [MindStudio Profiler Analyze Installation Guide](../getting_started/install_guide.md).
+Install `msprof-analyze`. For details, see [MindStudio Profiler Analyze Installation Guide](../install_guide/msprof-analyze_install_guide.md).
 
 **Data Preparation**
 

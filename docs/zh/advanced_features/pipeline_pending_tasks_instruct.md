@@ -49,8 +49,8 @@ msprof_analyze cluster -d <profiling_path> -m pipeline_pending_tasks [option]
 
 完成分析后，输出如下文件：
 
-- 独立json：`pipeline_pending_tasks_rank{rank_id}.json`。
-- 合并json（默认，`--merge_to_source`）：`trace_view_with_pipeline_pending_rank{rank_id}.json`。
+- 独立json（默认生成）：`pipeline_pending_tasks_rank{rank_id}.json`。
+- 合并json（配置`--merge_to_source`生成）：`trace_view_with_pipeline_pending_rank{rank_id}.json`。
 
 ## 统计语义与限制
 
