@@ -23,7 +23,7 @@ Copy the profile data of all nodes to an environment. The profile data must be p
 
 ```bash
 ├── node0             # It can be node0 or node0_xxx, indicating a node.
-│   ├── PROF_XXXXX    # Profile data of a single rank. msProf profile data parsing must be completed.
+│   ├── PROF_XXXXX    # Profile data of a single device. msProf profile data parsing must be completed.
 │       ├── SUMMARY
 │           ├── op_summary_XX.csv
 |   ......               # Aggregated profile data of all eight ranks under the node
@@ -55,7 +55,7 @@ python3 cluster_prof_info_analysis.py -d <data_path> -t <type> [-n <top_n>]
 | Option | Required/Optional | Description                                             |
 | ---- | -------- | ------------------------------------------------- |
 | -d   | Required | Specifies the profile data directory for cluster scenarios. Enter the parent directory of the `node*` directories.<br>&#8226; If `op_summary` does not exist in some directories, no information is displayed and no error is reported.<br>&#8226; If no `op_summary` data exists in the specified directory, an error is reported indicating that the data files cannot be found.<br>&#8226; If data in the `op_summary` column of a file is incorrect or cannot be read, the specific faulty file is identified.|
-| -t   | Optional | Specifies the output file type for the analysis results. The values can be: `html` (default), `csv`, or `all`.<br>If the parameter is configured incorrectly, an error message is displayed along with the correct configuration format.|
+| -t   | Optional | Specifies the output file type for the analysis results. The values can be: `html` (default), `csv`, or `all`.<br>If the option is configured incorrectly, an error message is displayed along with the correct configuration format. |
 | -n   | Optional | (HTML only) Specifies the number of `top_n` (default: `10`) operators to be displayed based on average duration. Values exceeding 30 may increase processing time.<br>&#8226; The value must be greater than 0. If a value less than or equal to 0 is entered, data for only one operator is exported by default.<br>&#8226; If the value specified exceeds the total number of operators, the total number of operators is used.|
 
 **Example**
@@ -66,9 +66,9 @@ python3 cluster_prof_info_analysis.py -d ./cluster_data -t html -n 5
 
 ## 4. Output File Description
 
-### 4.1 `cluster_op_time_analysis.csv`
+### 4.1 `cluster_duration_time_analysis.csv`
 
-Classifies operators by `op_name`, `input_shape`, `input_size`, and `output_shape`. Statistics, such as the maximum, minimum, variance, average, and range of the duration, are collected and displayed for each operator category across different ranks and nodes.
+Classifies operators by `op_name`, `input_shape`, `input_data_type`, and `output_shape`. Statistics, such as the maximum, minimum, variance, average, and range of the duration, are collected and displayed for each operator category across different devices and nodes.
 
 ### 4.2 `xxx_info.html`
 

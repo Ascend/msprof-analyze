@@ -16,7 +16,7 @@ This tool supports three installation methods: [online installation](#21-online-
 pip install msprof-analyze
 ```
 
-Use `pip install msprof-analyze==version_number` to install a specific version of the package. Use the CANN version corresponding to the tool used to collect the profile data.
+Use `pip install msprof-analyze==version_number` to install a specific version of the package. Use the tool version that matches the CANN version used to collect the profile data. For the compatibility relationship, see [Release Notes](https://gitcode.com/Ascend/release-management/blob/master/MindStudio/26.3.0/release_notes.md).
 
 If the version number is unknown, omit the version specification to install the latest package.
 
@@ -24,7 +24,7 @@ The `pip` command automatically installs the latest package and its required dep
 
 If the following information is displayed, the tool is installed successfully:
 
-```bash
+```text
 Successfully installed msprof-analyze-{version}
 ```
 
@@ -76,8 +76,8 @@ To use the latest code features or modify the source code to enhance functions, 
 
 Source code compilation uniformly uses the MindStudio standard build environment.
 
-- For daily development or use of released images, see [MindStudio Tool Development Environment Installation Guide](https://gitcode.com/Ascend/msot/blob/master/docs/en/common/dev_env_setup.md).
-- When reproducing the environment from a base OS or performing source build verification or unit test verification, see [MindStudio Unified Build Image Creation Guide](https://gitcode.com/Ascend/msot/blob/master/docs/en/common/docker_image_build_guide.md), and build the environment image on site from the openEuler base image.
+- For daily development or use of released images, see [MindStudio Tool Development Environment Installation Guide](https://gitcode.com/Ascend/msot/blob/26.3.0/docs/en/common/dev_env_setup.md).
+- When reproducing the environment from a base OS or performing source build verification or unit test verification, see [MindStudio Unified Build Image Creation Guide](https://gitcode.com/Ascend/msot/blob/26.3.0/docs/en/common/docker_image_build_guide.md), and build the environment image on site from the openEuler base image.
 
 The subsequent source compilation and unit test commands in this document must be executed in the container of the specified image or the on-site built environment image. The CANN package version, GCC version, and Python version are defined by the unified image creation guide; this repository does not maintain them separately.
 
@@ -87,7 +87,7 @@ After entering the interactive container shell opened by `ctr_in.py`, run the fo
 
 ```bash
 cd ~
-git clone https://gitcode.com/Ascend/msprof-analyze.git -b master
+git clone https://gitcode.com/Ascend/msprof-analyze.git -b 26.3.0
 ```
 
 #### 2.3.2 Build
@@ -114,7 +114,7 @@ If the command returns 0 and all test cases pass, the unit tests pass.
 
 #### 2.3.4 Installation
 
-Run the following command to install the profiling tool:
+Run the following command to install the msprof-analyze tool:
 
 ```bash
 pip3 install ./artifacts/msprof_analyze-{version}-py3-none-any.whl
@@ -150,4 +150,4 @@ Successfully uninstalled msprof-analyze-{version}
 
 The `msprof-analyze` tool does not support direct upgrades. You must first complete [uninstallation](#4-uninstallation) and then [reinstall](#2-installation-methods) it.
 
-You can run the `msprof-analyze --version` command to view the version information in the current environment and then select the version to upgrade to. When upgrading, pay attention to version compatibility. For details, see [Release Notes](https://gitcode.com/Ascend/release-management/blob/master/MindStudio/master/release_notes_en.md).
+You can run the `msprof-analyze --version` command to view the version information in the current environment and then select the version to upgrade to. When upgrading, pay attention to version compatibility. For details, see [Release Notes](https://gitcode.com/Ascend/release-management/blob/master/MindStudio/26.3.0/release_notes_en.md).

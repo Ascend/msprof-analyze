@@ -52,7 +52,7 @@ source /dev/stdin <<< "$(dev_id=$(lspci -n -D | grep -o '19e5:d[0-9a-f]\{3\}' | 
 
 If the command outputs `[PASS]`, the operation is successful. If it outputs `[FAIL]`, the possible causes are as follows:
 
-1. The hardware is outside the supported scope of this tutorial: this learning environment supports only the Atlas A2, A3, and 950PR&950DT products. Switch to a compatible hardware environment and try again.
+1. The hardware is outside the supported scope of this tutorial: this learning environment supports only Atlas inference products, Atlas A2 products, Atlas A3 products, and Ascend 950PR&950DT products. Switch to a compatible hardware environment and try again.
 2. The underlying environment is abnormal: `lspci` is not installed, or the current user cannot query the NPU PCI ID using `lspci -n -D`. Contact the environment administrator to verify the underlying environment.
 
 #### 2.1.3 Host: Pulling the Image
@@ -229,7 +229,7 @@ echo "${PROF_DIR}"
 tree -L 2 "${PROF_DIR}"
 ```
 
-The directory ending in `_ascend_pt` is the Profiling data path to be passed to msprof-analyze in subsequent steps. The actual files depend on the collection content and export type. A common structure is as follows:
+The directory ending in `_ascend_pt` is the profile data path to be passed to msprof-analyze in subsequent steps. The actual files depend on the collection content and export type. A common structure is as follows:
 
 ```text
 msprof_{timestamp}_ascend_pt

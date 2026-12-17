@@ -150,14 +150,14 @@ for step in range(step_number):
 
 The directory structure of the PyTorch Profiler collection results is as follows:
 
-```Python
+```text
 |- pytorch_profiling
     |- *.pt.trace.json
 ```
 
 ##### 3.2.1.2 Collecting NPU Profile Data
 
-Use Ascend PyTorch Profiler to collect NPU profile data. The collection parameter configuration is basically the same as that for GPU profile data. You only need to replace `torch.profiler` with `torch_npu.profiler` in the GPU profile data collection code. For details, see the [Ascend PyTorch Profiler](https://gitcode.com/Ascend/pytorch/blob/master/docs/en/developer_notes/ascend_pytorch_profiler_user_guide.md).
+Use Ascend PyTorch Profiler to collect NPU profile data. The collection parameter configuration is basically the same as that for GPU profile data. You only need to replace `torch.profiler` with `torch_npu.profiler` in the GPU profile data collection code. For details, see the [Ascend PyTorch Profiler](https://gitcode.com/Ascend/pytorch/blob/v2.15.0-26.3.0/docs/en/developer_notes/ascend_pytorch_profiler_user_guide.md).
 
 **Collection result directory structure**
 
@@ -201,7 +201,7 @@ Currently, the MindSpore scenario supports only the following two types of perfo
 1. Comparison between MindSpore NPU profile data and PyTorch GPU profile data.
 2. Comparison between profile data from different versions of a MindSpore training project on NPUs.
 
-Profile data collection: When using the MindSpore Profiler to collect NPU profile data, you are advised to collect or parse profile data for only a single step. For details, see the [MindSpore Profiler](https://gitcode.com/Ascend/docs/blob/master/MindStudio/master/en/menu/mindspore_profiler_user_guide.md).
+Profile data collection: When using the MindSpore Profiler to collect NPU profile data, you are advised to collect or parse profile data for only a single step. For details, see the [MindSpore Profiler](https://gitcode.com/Ascend/docs/blob/master/MindStudio/26.3.0/en/menu/mindspore_profiler_user_guide.md).
 
 Collection result directory structure: Depending on the value of the `export_type` parameter, the tool outputs result directories in two formats:
 
@@ -630,4 +630,4 @@ A: You can configure `--gpu_flow_cat`. Open the GPU JSON file in `chrome://traci
 **Q: What should I do if the kernel comparison result is too large or the comparison is too slow for NPU-to-NPU comparison?**
 A: You can configure `--use_kernel_type` to use `op_statistic.csv` for comparison. This outputs simplified results and reduces comparison time.
 
-See [File size limits](file_size_limits.md) for defaults, independent configuration, and oversized input behavior.
+See [File Size Limits](file_size_limits.md) for defaults, independent configuration, and oversized input behavior.

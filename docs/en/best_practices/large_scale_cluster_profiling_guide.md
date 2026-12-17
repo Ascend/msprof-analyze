@@ -1,4 +1,4 @@
-# Profiling Data Collection and Analysis for Large-Scale Clusters
+# Profile Data Collection and Analysis for Large-Scale Clusters
 
 ## 1. Background
 
@@ -35,9 +35,9 @@ This document describes how to use the streamlined Level0 configuration to colle
 | AI Core performance metrics (PM) | `aic_metrics=AiCMetrics.AiCoreNone`, `l2_cache=False` | Disable performance counters and L2 Cache metric collection. |
 | Other settings | `with_stack=False`, `profile_memory=False`, `record_shapes=False` | Disable stack, memory, and framework-level shape collection to reduce performance overhead and file size. |
 
-The preceding parameters belong to the `torch_npu.profiler` API series. For details, see [Ascend PyTorch Tuning Tools](https://gitcode.com/Ascend/pytorch/blob/master/docs/en/developer_notes/ascend_pytorch_profiler_user_guide.md).
+The preceding parameters belong to the `torch_npu.profiler` API series. For details, see [Ascend PyTorch Tuning Tools](https://gitcode.com/Ascend/pytorch/blob/v2.15.0-26.3.0/docs/en/developer_notes/ascend_pytorch_profiler_user_guide.md).
 
-Collection parameters depend on the software version. For version compatibility, see [Release Notes](https://gitcode.com/Ascend/release-management/blob/master/MindStudio/master/release_notes_en.md).
+Collection parameters depend on the software version. For version compatibility, see [Release Notes](https://gitcode.com/Ascend/release-management/blob/master/MindStudio/26.3.0/release_notes_en.md).
 
 ### 3.3 Selecting a Collection Method
 
@@ -190,7 +190,7 @@ The output directory is `/path/to/output/cluster_analysis_output`. The core resu
 
 ### 3.6 Visualization Analysis
 
-Use MindStudio Insight to visualize and analyze profile data. For detailed analysis methods, see [In-Depth Model Tuning Analysis](https://www.hiascend.com/document/detail/en/mindstudio/latest/practicalcases/GeneralPerformanceIssue/docs/en/best_practices/general_performance_issue_troubleshooting_guide/performance_tool_usage.md#in-depth-model-tuning-analysis-mindstudio-insight).
+Use MindStudio Insight to visualize and analyze profile data. For detailed analysis methods, see [In-Depth Model Tuning Analysis](https://gitcode.com/Ascend/mstt/blob/26.3.0/docs/en/best_practices/general_performance_issue_troubleshooting_guide/performance_tool_usage.md#in-depth-analysis-for-model-tuning-mindstudio-insight).
 
 The analysis approach for large clusters is as follows:
 
