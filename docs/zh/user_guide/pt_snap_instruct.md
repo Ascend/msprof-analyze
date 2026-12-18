@@ -4,29 +4,29 @@
 
 ## 1. 简介
 
-msprof-analyze 通过 `pt-snap` 子命令提供 PyTorch / TorchNPU 内存快照的离线分析能力，同时提供 Python API，无需单独安装快照分析工具。
-它通过回放内存分配与释放事件，将 `.pkl` / `.pickle` 快照转换为 SQLite 数据库（SnapshotDB），便于重复查询和生成报告。
+msprof-analyze通过 `pt-snap` 子命令提供 PyTorch / TorchNPU 内存快照的离线分析能力，同时提供 Python API，无需单独安装快照分析工具。
+它通过回放内存分配与释放事件，将 `.pkl` / `.pickle` 快照转换为SQLite 数据库（SnapshotDB），便于重复查询和生成报告。
 
 主要用途：
 
-- 将内存快照解析为可直接使用 MindStudio Insight 打开的分片数据，进行可视化分析。
+- 将内存快照解析为可直接使用MindStudio Insight 打开的分片数据，进行可视化分析。
 - 查看内存变化和峰值，定位高占用事件及对应调用栈。
-- 分析指定事件后的存活内存，生成交互式 HTML 调用栈内存树。
+- 分析指定事件后的存活内存，生成交互式HTML 调用栈内存树。
 - 筛查未释放内存候选，辅助分析生命周期和分配器内存差距。
 - 拆分大快照，并支持完整分片数据集的查询。
 
 ## 2. 快速上手
 
-下文使用从业务程序采集导出的内存快照 `snapshot.pkl` 作为输入，设备 ID 以 `0` 为例。`snapshot.pkl` 仅为示例文件名，请替换为实际导出的 `.pkl` / `.pickle` 文件路径。
+下文使用从业务程序采集导出的内存快照 `snapshot.pkl` 作为输入，设备ID以 `0` 为例。`snapshot.pkl` 仅为示例文件名，请替换为实际导出的 `.pkl` / `.pickle` 文件路径。
 
 尚未采集快照时，请根据运行设备参考以下指南，在目标业务阶段记录内存分配历史并导出快照：
 
 - GPU / PyTorch：参见 [PyTorch内存快照采集指南](https://docs.pytorch.org/docs/stable/torch_cuda_memory.html)。
-- 昇腾 NPU / TorchNPU：参见 [Ascend PyTorch内存快照指南](https://gitcode.com/Ascend/pytorch/blob/master/docs/zh/developer_notes/memory_management/memory_snapshot.md)。
+- 昇腾NPU / TorchNPU：参见 [Ascend PyTorch内存快照指南](https://gitcode.com/Ascend/pytorch/blob/master/docs/zh/developer_notes/memory_management/memory_snapshot.md)。
 
-### 2.1 分片解析并使用 MindStudio Insight 打开
+### 2.1 分片解析并使用MindStudio Insight打开
 
-将 PyTorch / TorchNPU 内存快照解析为 MindStudio Insight 可直接打开的分片数据：
+将PyTorch / TorchNPU 内存快照解析为 MindStudio Insight 可直接打开的分片数据：
 
 ```bash
 msprof-analyze pt-snap import snapshot.pkl --events-per-slice 500000 --format msinsight --no-focus
@@ -34,13 +34,13 @@ msprof-analyze pt-snap import snapshot.pkl --events-per-slice 500000 --format ms
 
 操作步骤：
 
-1. 执行上述命令，默认在原始快照旁生成 `snapshot.pkl.msinsight` 目录。`--events-per-slice 500000` 表示每个设备按每片 500000 个真实事件进行分片，`--format msinsight` 指定 MindStudio Insight 可读取的输出格式。
-2. 在 MindStudio Insight 中打开生成的 `snapshot.pkl.msinsight` 完整目录，即可对分片解析结果进行可视化分析，无需在界面中重新解析原始 pickle 快照。
+1. 执行上述命令，默认在原始快照旁生成 `snapshot.pkl.msinsight` 目录。`--events-per-slice 500000` 表示每个设备按每片500000个真实事件进行分片，`--format msinsight` 指定 MindStudio Insight 可读取的输出格式。
+2. 在MindStudio Insight中打开生成的 `snapshot.pkl.msinsight` 完整目录，即可对分片解析结果进行可视化分析，无需在界面中重新解析原始 pickle 快照。
 3. 移动解析结果或复制到可视化分析环境时，保留目录中的 `manifest.json`、分片数据库及其他文件，并保持原有目录结构。
 
-可用 `--output-dir analysis-output` 指定输出父目录，用 `--device 0` 只解析指定设备。分片解析仍需完整加载原始 pickle，应预留足够内存。
+可用 `--output-dir analysis-output` 指定输出父目录，用 `--device 0` 只解析指定设备。分片解析仍需完整加载原始pickle，应预留足够内存。
 
-用于 MindStudio Insight 的解析命令必须显式指定 `--format msinsight`；省略该参数时，分片导入默认生成用于命令行分析的原生格式。以下章节介绍单库导入和命令行查询，也可将上述完整目录作为分析目标继续使用。
+用于MindStudio Insight的解析命令必须显式指定 `--format msinsight`；省略该参数时，分片导入默认生成用于命令行分析的原生格式。以下章节介绍单库导入和命令行查询，也可将上述完整目录作为分析目标继续使用。
 
 ### 2.2 导入快照
 
@@ -58,7 +58,7 @@ msprof-analyze pt-snap import snapshot.pkl --no-focus
 msprof-analyze pt-snap overview snapshot.pkl.db --json
 ```
 
-从返回的 `devices` 中确认 `device_id` 和事件范围，再替换后续命令中的设备 ID。已有数据库或完整数据集可从这一步开始。
+从返回的 `devices` 中确认 `device_id` 和事件范围，再替换后续命令中的设备ID。已有数据库或完整数据集可从这一步开始。
 
 ### 2.4 查看峰值并生成归因报告
 
@@ -67,11 +67,11 @@ msprof-analyze pt-snap query snapshot.pkl.db --device 0 --template-use memory_pe
 msprof-analyze pt-snap report peak-memory snapshot.pkl.db --device 0 --metric active --limit 20
 ```
 
-第一条命令返回各内存指标的峰值及对应事件 ID；第二条生成可读报告，展示所选峰值事件后的活跃内存及调用栈归因。`--metric` 可选 `active`、`allocated`、`reserved`。
+第一条命令返回各内存指标的峰值及对应事件ID；第二条生成可读报告，展示所选峰值事件后的活跃内存及调用栈归因。`--metric` 可选 `active`、`allocated`、`reserved`。
 
-### 2.5 生成交互式 HTML 内存树
+### 2.5 生成交互式HTML内存树
 
-将 `1234` 替换为前一步返回的实际事件 ID：
+将 `1234` 替换为前一步返回的实际事件ID：
 
 ```bash
 msprof-analyze pt-snap report memory-tree snapshot.pkl.db --device 0 --event-id 1234 --format html > memory-tree.html
@@ -87,7 +87,7 @@ msprof-analyze pt-snap report memory-tree snapshot.pkl.db --device 0 --event-id 
 msprof-analyze pt-snap import snapshot.pkl --events-per-slice 500000 --no-focus --json
 ```
 
-默认输出目录为 `snapshot.pkl.pt-snap-native-v2`；`500000` 表示每片的真实事件数量。可添加 `--device 0` 只解析指定设备，或用 `--output-dir analysis-output` 指定输出父目录。分片不会避免初始 pickle 的完整加载，仍需预留足够内存。
+默认输出目录为 `snapshot.pkl.pt-snap-native-v2`；`500000` 表示每片的真实事件数量。可添加 `--device 0` 只解析指定设备，或用 `--output-dir analysis-output` 指定输出父目录。分片不会避免初始pickle的完整加载，仍需预留足够内存。
 
 后续分析传入完整数据集目录或其中的 `manifest.json`，无需逐个操作分片数据库：
 
@@ -108,7 +108,7 @@ msprof-analyze pt-snap query snapshot.pkl.pt-snap-native-v2 --device 0 --templat
 
 ### 2.7 拆分快照文件
 
-`split` 生成可独立回放的快照文件，与直接解析为分片数据库不同。以下命令按设备将快照拆为 4 片，默认输出 pickle：
+`split` 生成可独立回放的快照文件，与直接解析为分片数据库不同。以下命令按设备将快照拆为4片，默认输出 pickle：
 
 ```bash
 msprof-analyze pt-snap split snapshot.pkl --slices 4 --output snapshot-slices
@@ -117,13 +117,13 @@ msprof-analyze pt-snap split snapshot.pkl --slices 4 --output snapshot-slices
 msprof-analyze pt-snap import snapshot-slices/snapshot__device-0__slice-0.pkl --no-focus
 ```
 
-也可按每片最多包含的原始 trace 条目数拆分，`--max-entries` 与 `--slices` 必须二选一：
+也可按每片最多包含的原始trace条目数拆分，`--max-entries` 与 `--slices` 必须二选一：
 
 ```bash
 msprof-analyze pt-snap split snapshot.pkl --device 0 --max-entries 50000 --output snapshot-slices-by-size
 ```
 
-输出目录必须不存在。可通过 `--format json` 输出便于检查的 JSON 文件，但 `import` 不接受这些 JSON 文件；后续需要导入时使用默认 pickle 格式。单个拆分文件只覆盖相应片段，不能当作完整快照进行整体分析。
+输出目录必须不存在。可通过 `--format json` 输出便于检查的JSON文件，但 `import` 不接受这些 JSON 文件；后续需要导入时使用默认 pickle 格式。单个拆分文件只覆盖相应片段，不能当作完整快照进行整体分析。
 
 ### 2.8 常用查询
 
@@ -161,9 +161,9 @@ msprof-analyze pt-snap report peak-memory
 
 ### 3.1 环境准备
 
-完成 msprof-analyze 安装，具体请参见《[msprof-analyze 安装指南](../install_guide/msprof-analyze_install_guide.md)》。
+完成msprof-analyze安装，具体请参见《[msprof-analyze 安装指南](../install_guide/msprof-analyze_install_guide.md)》。
 
-使用已集成内存快照分析能力的 msprof-analyze，Python 版本要求为 **3.7.5+**。离线导入和分析不需要安装 PyTorch、CUDA、CANN，也不需要 GPU/NPU；采集快照则需要对应的框架和设备环境。
+使用已集成内存快照分析能力的msprof-analyze，Python 版本要求为 **3.7.5+**。离线导入和分析不需要安装 PyTorch、CUDA、CANN，也不需要 GPU/NPU；采集快照则需要对应的框架和设备环境。
 
 ```bash
 msprof-analyze pt-snap --help
@@ -171,11 +171,11 @@ msprof-analyze pt-snap --help
 
 ### 3.2 数据准备与约束
 
-已有 SnapshotDB `.db` 文件可直接分析；已有完整数据集时，可指定数据集目录或 `manifest.json`。只有原始快照时，先执行导入。
+已有SnapshotDB `.db` 文件可直接分析；已有完整数据集时，可指定数据集目录或 `manifest.json`。只有原始快照时，先执行导入。
 
 > [!NOTE]
 >
-> 只处理可信的 pickle 文件：反序列化可能执行代码，导入和拆分都不是沙箱。
+> 只处理可信的pickle文件：反序列化可能执行代码，导入和拆分都不是沙箱。
 
 ## 4. 功能介绍
 
@@ -203,7 +203,7 @@ msprof-analyze pt-snap query --help
 
 `--version` 可简写为 `-v`，显示内存快照分析组件版本。每个子命令均支持 `--help`；帮助参数应放在对应命令之后。
 
-所有表中列出的叶子命令均支持 `--json`，用于输出机器可读结果；默认输出便于阅读的文本。JSON 的具体结构依命令而异。执行失败时检查退出码和错误信息，不能只判断是否生成了输出文件。`report memory-tree --format html` 不可与 `--json` 同用。
+所有表中列出的叶子命令均支持 `--json`，用于输出机器可读结果；默认输出便于阅读的文本。JSON的具体结构依命令而异。执行失败时检查退出码和错误信息，不能只判断是否生成了输出文件。`report memory-tree --format html` 不可与 `--json` 同用。
 
 下文的 `TARGET` 表示 `.db`、完整数据集目录或 `manifest.json`。支持省略 `TARGET` 的命令按以下顺序解析目标：显式路径、`PT_SNAP_DB_PATH` 环境变量、从当前目录向上找到的最近 `.pt-snap/focus.json`、旧版全局配置。显式传入目标时，建议同时指定 `--device`；不会自动沿用其他目标的设备配置。多设备数据应明确选择一个设备，工具不会把不同设备的峰值相加。
 
@@ -223,7 +223,7 @@ msprof-analyze pt-snap query --help
 
 `single-db` 不可与 `--events-per-slice` 同用；显式选择 `pt-snap-native-v2` 必须提供该容量。结果满足缓存条件时可复用，`--force` 用于显式重建。兼容格式使用独立的输出冲突检查，输出已存在时应改用新的输出位置。
 
-`msinsight` 格式用于在 MindStudio Insight 中打开解析结果；不支持 OOM 或未知事件类型，遇到此类输入时会报错。
+`msinsight` 格式用于在MindStudio Insight中打开解析结果；不支持 OOM 或未知事件类型，遇到此类输入时会报错。
 
 ```bash
 msprof-analyze pt-snap import snapshot.pkl --device 0 --output-dir analysis-output --no-focus --json
@@ -295,7 +295,7 @@ msprof-analyze pt-snap query snapshot.pkl.db --device 0 --template-use event --p
 msprof-analyze pt-snap query snapshot.pkl.db --device 0 --template-use active_blocks_at_event --params '{"event_id":1234,"min_size":1048576}' -n 20 --json
 ```
 
-示例将 JSON 对象放在单引号中，适用于 Bash 和 PowerShell；其他 shell 需按各自规则转义。示例事件 ID 应替换为实际数据中的有效值。`--params` 中的 `limit` / `offset` 用于模板分页；`-n` 控制调用方返回行数，不能代替分页或工作预算。
+示例将JSON对象放在单引号中，适用于 Bash 和 PowerShell；其他 shell 需按各自规则转义。示例事件 ID 应替换为实际数据中的有效值。`--params` 中的 `limit` / `offset` 用于模板分页；`-n` 控制调用方返回行数，不能代替分页或工作预算。
 
 #### 4.6.1 全部查询模板
 
@@ -338,7 +338,7 @@ msprof-analyze pt-snap report memory-tree snapshot.pkl.db --device 0 --event-id 
 msprof-analyze pt-snap report memory-tree snapshot.pkl.pt-snap-native-v2 --device 0 --event-id 1234 --json
 ```
 
-报告支持单库和完整数据集；调用树能提供的信息取决于数据中的调用帧。HTML 输出通过重定向保存，用浏览器打开。
+报告支持单库和完整数据集；调用树能提供的信息取决于数据中的调用帧。HTML输出通过重定向保存，用浏览器打开。
 
 ### 4.8 report peak-memory：峰值归因
 
@@ -360,11 +360,11 @@ msprof-analyze pt-snap report memory-tree snapshot.pkl.pt-snap-native-v2 --devic
 msprof-analyze pt-snap report peak-memory snapshot.pkl.db --device 0 --metric reserved --start-id 100 --end-id 700 --limit 20 --stack-bytes 2048 --timeout 10 --json
 ```
 
-选定指标决定在哪个事件做归因，报告仍分析该事件后的活跃内存；不能把调用栈归因总量直接当作 `reserved` 总量。`--stack-bytes` 不限制整份 JSON 大小，也不是 token 上限。
+选定指标决定在哪个事件做归因，报告仍分析该事件后的活跃内存；不能把调用栈归因总量直接当作 `reserved` 总量。`--stack-bytes` 不限制整份JSON大小，也不是 token 上限。
 
 ### 4.9 查询与报告的公共资源限制
 
-以下参数适用于 `query`、`report memory-tree` 和 `report peak-memory`，限制完整数据集分析的中间工作量。它们不限制初始 pickle 加载内存，也不等于进程 RSS 上限。
+以下参数适用于 `query`、`report memory-tree` 和 `report peak-memory`，限制完整数据集分析的中间工作量。它们不限制初始pickle加载内存，也不等于进程 RSS 上限。
 
 | 参数 | 默认值 | 环境变量与约束 |
 | --- | --- | --- |
@@ -394,11 +394,11 @@ msprof-analyze pt-snap focus snapshot.pkl.pt-snap-native-v2 --session --json
 msprof-analyze pt-snap focus snapshot.pkl.db --global --device 0
 ```
 
-`--session` 的文本输出采用 POSIX shell 语法。PowerShell 用户可读取其 JSON 结果中的路径并设置 `$env:PT_SNAP_DB_PATH`。会话路径不携带设备配置，后续命令需显式传入设备。
+`--session` 的文本输出采用POSIX shell语法。PowerShell 用户可读取其 JSON 结果中的路径并设置 `$env:PT_SNAP_DB_PATH`。会话路径不携带设备配置，后续命令需显式传入设备。
 
 ### 4.11 config：旧版全局配置管理
 
-语法：`msprof-analyze pt-snap config [选项]`。此命令操作旧版全局配置，不负责清除项目 focus 或环境变量。
+语法：`msprof-analyze pt-snap config [选项]`。此命令操作旧版全局配置，不负责清除项目focus或环境变量。
 
 | 参数 | 说明 |
 | --- | --- |
@@ -419,7 +419,7 @@ msprof-analyze pt-snap config --clear
 
 语法：`msprof-analyze pt-snap capabilities [--json]`。不需要分析目标。
 
-默认列出组件版本、模板分类、描述和参数名；JSON 结果进一步包含参数契约、输出结构、字段语义及数据集支持声明，适合在自动化调用前检查能力。
+默认列出组件版本、模板分类、描述和参数名；JSON结果进一步包含参数契约、输出结构、字段语义及数据集支持声明，适合在自动化调用前检查能力。
 
 ```bash
 msprof-analyze pt-snap capabilities --json
@@ -440,11 +440,11 @@ msprof-analyze pt-snap capabilities --json
 
 ### 5.2 结果解读与注意事项
 
-- 内存大小以字节为单位，`1 MiB = 1,048,576 bytes`；事件 ID 表示事件顺序，不是时间戳。
-- `allocated` 是已分配 block 的大小；`active` 还包含等待释放完成的 block；`reserved` 是分配器持有的 segment 总量，不代表整个进程或设备的全部内存。
+- 内存大小以字节为单位，`1 MiB = 1,048,576 bytes`；事件ID表示事件顺序，不是时间戳。
+- `allocated` 是已分配block的大小；`active` 还包含等待释放完成的 block；`reserved` 是分配器持有的 segment 总量，不代表整个进程或设备的全部内存。
 - 各指标的峰值可能发生在不同事件，不能直接相减。使用 `allocator_gap` 或峰值报告查看同一事件的差值；差值大本身不能证明碎片或泄漏。
-- `leak_detection` 给出候选，不代表已确认泄漏。报告受筛选和数量限制时可能不完整，应检查覆盖率，以及 JSON 中的 `has_more`、`truncated`、`total_is_exact` 等字段。
-- 内建查询和报告只读源数据库；导入、拆分和设置 focus 会写文件。导入会完整加载 pickle，大快照需要预留足够内存。
+- `leak_detection` 给出候选，不代表已确认泄漏。报告受筛选和数量限制时可能不完整，应检查覆盖率，以及JSON中的 `has_more`、`truncated`、`total_is_exact` 等字段。
+- 内建查询和报告只读源数据库；导入、拆分和设置focus会写文件。导入会完整加载 pickle，大快照需要预留足够内存。
 
 其他命令和参数可通过 `msprof-analyze pt-snap <命令> --help` 查看。
 

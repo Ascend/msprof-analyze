@@ -1,6 +1,6 @@
 # inductor+Triton融合算子性能对比
 
-本文档介绍inductor+triton融合算子性能对比，通过对框架自动生成的融合算子融合前后的性能进行对比判断性能提升或下降，适用于需要评估融合算子性能的PyTorch框架开发者。
+本文档介绍inductor+Triton融合算子性能对比，通过对框架自动生成的融合算子融合前后的性能进行对比判断性能提升或下降，适用于需要评估融合算子性能的PyTorch框架开发者。
 
 ## 简介
 
@@ -18,7 +18,7 @@ inductor+triton融合算子性能对比，是指对inductor+triton框架自动�
 
 - 软件环境请参见[CANN快速安装](https://www.hiascend.com/zh/cann/download)安装配套版本的CANN Toolkit开发套件包和ops算子包并配置CANN环境变量。
 
-- TorchNPU版本大于等于7.2.0，PyTorch版本当前仅支持v2.7.1、2.9.0、2.10.0，具体安装方式请参见《[TorchNPU软件安装](https://www.hiascend.com/zh/developer/software/ai-frameworks/pytorch/download)》。
+- TorchNPU版本大于等于7.2.0，PyTorch版本当前仅支持v2.7.1、v2.9.0、v2.10.0，具体安装方式请参见《[TorchNPU软件安装](https://www.hiascend.com/zh/developer/software/ai-frameworks/pytorch/download)》。
 
 - clone代码仓。
 

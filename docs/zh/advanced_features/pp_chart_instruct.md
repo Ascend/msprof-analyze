@@ -1,12 +1,12 @@
 # PP流水图数据分析
 
-本文档介绍pp流水图数据分析，涵盖pp流水图数据的采集、msprof-analyze工具分析与MindStudio Insight工具呈现，适用于需要分析pp域流水排布、通信与前向反向关键耗时的用户。
+本文档介绍PP流水图数据分析，涵盖PP流水图数据的采集、msprof-analyze工具分析与MindStudio Insight工具呈现，适用于需要分析PP域流水排布、通信与前向反向关键耗时的用户。
 
 ## 1. 简介
 
-本节介绍如何采集PP流水图数据、使用msprof-analyze工具分析pp流水图，以及使用MindStudio Insight工具呈现pp流水图进行数据分析。
+本节介绍如何采集PP流水图数据、使用msprof-analyze工具分析PP流水图，以及使用MindStudio Insight工具呈现PP流水图进行数据分析。
 
-**PP流水图**指的是将实际PP域内的流水排布进行可视化呈现，可以分析全局通信与前向反向关键耗时信息。对于transformer的模型1F1B、DualPipeV等pp并行策略，当前无法可视化展示。
+**PP流水图**指的是将实际PP域内的流水排布进行可视化呈现，可以分析全局通信与前向反向关键耗时信息。对于transformer的模型1F1B、DualPipeV等PP并行策略，当前无法可视化展示。
 
 **1F1B和DualPipeV的理论效果图**
 
@@ -21,9 +21,9 @@
 
 ### 2.2 数据准备
 
-通过Ascend PyTorch Profiler接口工具的mstx采集前向反向数据，需要先找到代码里前向反向相关函数的位置。最终在性能数据timeline上的Ascend Hardware层呈现。
+通过Ascend PyTorch Profiler接口工具的mstx采集前向反向数据，需要先找到代码里前向反向相关函数的位置，最终在性能数据timeline上的Ascend Hardware层呈现。
 
-若用户只关注pp流水图，可以设置采集参数profiler_level为Level_none；若还关注前向反向、通信以及send和recv的关联关系，设置采集参数profiler_level为Level1或更高级别。
+若用户只关注PP流水图，可以设置采集参数profiler_level为Level_none；若还关注前向反向、通信以及send和recv的关联关系，设置采集参数profiler_level为Level1或更高级别。
 
 ### 2.3 场景一：传统pipeline，关闭DualPipeV
 
@@ -117,7 +117,7 @@
 
 **功能说明**
 
-对采集到的pp流水图数据执行msprof-analyze工具分析操作。
+对采集到的PP流水图数据执行msprof-analyze工具分析操作。
 
 **注意事项**
 
@@ -157,7 +157,7 @@ msprof-analyze cluster -m pp_chart -d ./cluster_data
 
 | 字段 | 说明 |
 | ------ | ---- |
-| name    | 前向反向信息，TEXT类型，对应pp流水图色块显示的名称。 |
+| name    | 前向反向信息，TEXT类型，对应PP流水图色块显示的名称。 |
 | startNs | 前向反向task在device上开始时间，INTEGER类型。 |
 | endNs   | 前向反向task在device上结束时间，INTEGER类型。 |
 | type    | 类型，不同类型显示不同颜色，INTEGER类型。 |
@@ -166,8 +166,8 @@ msprof-analyze cluster -m pp_chart -d ./cluster_data
 
 在MindStudio Insight工具中导入分析后的性能数据，在Summary页面点击Generate后按照如下截图配置。
 
-![操作步骤](../figures/pp_chart_operation_steps.png)
+![在MindStudio Insight的Summary页面点击Generate后配置pp_chart分析参数的界面截图](../figures/pp_chart_operation_steps.png)
 
-如下为pp_chart完成pp流水图分析后的呈现效果。
+如下为pp_chart完成PP流水图分析后的呈现效果。
 
-![操作步骤](../figures/pp_chart_effect.png)
+![pp_chart分析完成后在MindStudio Insight中呈现的pp流水图，各Rank前向反向色块排列情况](../figures/pp_chart_effect.png)

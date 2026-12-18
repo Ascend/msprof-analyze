@@ -7,7 +7,7 @@
 空闲时间原因分析（free_analysis）提供了对Device侧大块空闲时间的自动分析功能，能够识别空闲时间产生的原因，帮助用户定位性能问题。该功能可以识别以下情况：
 
 * Device侧仍有任务在执行（但不属于计算/通信统计范围）
-* PyTorch层长时间未下发任务（host/框架侧idle）
+* PyTorch层长时间未下发任务（Host/框架侧idle）
 * CANN层存在异常的下发/launch间隔或node@launch耗时偏大
 
 ## 2. 使用前准备
@@ -74,7 +74,7 @@ msprof-analyze -m free_analysis -d ./xxx/cluster_data -o ./xxx/output_path --top
 | endTime(us) | 空闲时间结束时间戳，TEXT类型，单位为us。                   |
 | duration(us) | 空闲时间持续时间，REAL类型，单位为us。                   |
 | pytorchIdleTime(us) | PyTorch层空闲时间，REAL类型，单位为us。无数据时可能为0或NULL。 |
-| cannIdleTime(us) | CANN层idle时间，REAL类型，单位为us。无数据时可能为0或NULL。  |
+| cannIdleTime(us) | CANN层空闲时间，REAL类型，单位为us。无数据时可能为0或NULL。  |
 | reason | 空闲原因描述，TEXT类型。                       |
 
 ### 4.2 free_analysis.csv
@@ -87,6 +87,6 @@ CSV文件列名如下：
 | Start Time(us) | 空闲时间开始时间戳，TEXT类型，单位为us。 |
 | End Time(us) | 空闲时间结束时间戳，TEXT类型，单位为us。 |
 | Duration(us) | 空闲时间持续时间，REAL类型，单位为us。 |
-| Pytorch Idle Time(us) | PyTorch层idle时间，REAL类型，单位为us。 |
-| CANN Idle Time(us) | CANN层idle时间，REAL类型，单位为us。 |
+| Pytorch Idle Time(us) | PyTorch层空闲时间，REAL类型，单位为us。 |
+| CANN Idle Time(us) | CANN层空闲时间，REAL类型，单位为us。 |
 | Reason | 空闲原因描述，TEXT类型。 |

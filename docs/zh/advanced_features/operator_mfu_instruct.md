@@ -6,7 +6,7 @@
 
 算子 MFU 分析（`operator_mfu`）是通过 Profiling 数据分析算子的模型 FLOPs 利用率（Model FLOPs Utilization，MFU），帮助识别核心计算算子是否充分利用芯片理论算力的功能。
 
-该功能从采集侧记录的算子 FLOPs 信息中读取计算量，再结合 Device 侧 kernel 耗时、kernel 输入数据类型和芯片理论峰值，输出：
+该功能从采集侧记录的算子 FLOPs 信息中读取计算量，再结合 Device 侧 Kernel 耗时、Kernel 输入数据类型和芯片理论峰值，输出：
 
 * kernel 级 MFU 明细：展示每个有效 kernel 的 MFU、实际 TFLOPS、理论峰值和 FLOPs。
 * module 级 MFU 统计：如果采集数据中包含 `Module` domain 的 msTX Range，则按模型层级聚合各算子的平均 MFU。
@@ -176,7 +176,7 @@ msprof-analyze 会在 -o 参数指定路径下生成 `cluster_analysis_output` �
 解析侧 `operator_mfu` 使用以下数据计算 MFU：
 
 * 从 `MSTX_EVENTS` 查询采集侧记录的算子 FLOPs 信息。
-* 从 `PYTORCH_API`、`COMPUTE_TASK_INFO`、`COMMUNICATION_OP`、`COMMUNICATION_SCHEDULE_TASK_INFO` 和 `TASK` 等表查询框架算子到 Device kernel 的关联关系。
+* 从 `PYTORCH_API`、`COMPUTE_TASK_INFO`、`COMMUNICATION_OP`、`COMMUNICATION_SCHEDULE_TASK_INFO` 和 `TASK` 等表查询框架侧算子到 Device kernel 的关联关系。
 * 从 kernel shape 数据中读取 kernel 时长、输入 shape、输出 shape 和输入数据类型。
 * 通过 profiler 目录中的芯片信息获取对应数据类型的理论峰值。
 
@@ -189,7 +189,7 @@ mfu = FLOPs / (kernelDuration(ns) * 1e-9) / chipPeakFLOPS
 
 其中 `chipPeakFLOPS` 为当前芯片、当前数据类型对应的理论峰值。解析侧使用同一 FLOPs 记录时间范围内首个 kernel 的输入数据类型匹配峰值；如果无法解析输入类型，默认按 FP16 处理。
 
-一条 FLOPs 记录会匹配其时间范围内启动的框架算子，再关联这些算子下发的 kernel。解析侧会按 `kernel_ts` 和 `kernel_end` 对重复 kernel 去重，并对每个有效 kernel 分别计算 MFU。
+一条 FLOPs 记录会匹配其时间范围内启动的框架侧算子，再关联这些算子下发的 kernel。解析侧会按 `kernel_start` 和 `kernel_end` 对重复 kernel 去重，并对每个有效 kernel 分别计算 MFU。
 
 ## 6. 当前支持的 FLOPs 公式
 

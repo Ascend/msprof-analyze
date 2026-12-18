@@ -276,8 +276,8 @@ python performance_compare.py <benchmark_profiling_path> <profiling_path> --outp
 | 参数 | 可选/必选 | 说明 | TorchNPU支持 | MindSpore支持 |
 | --- | --- | --- | --- | --- |
 | --disable_details | 可选 | 隐藏明细比对，只进行统计级比对。 | 是 | 是 |
-| --base_step | 可选 | 基准性能数据step ID，配置后使用基准性能数据对应step的数据进行比对。为整数，需配置实际数据存在的step ID，默认未配置，比对所有性能数据，需要与--comparison_step同时配置。配置示例：`--base_step=1`。仅`--enable_profiling_compare`（仅Db数据）、--enable_operator_compare、`--enable_communication_compare`、`--enable_memory_compare`、--enable_kernel_compare或`--enable_api_compare`开启时，该参数配置生效。 | 是 | 是 |
-| --comparison_step | 可选 | 比对性能数据step ID，配置后使用比对性能数据对应step的数据进行比对。为整数，需配置实际数据存在的step ID，默认未配置，比对所有性能数据，需要与--base_step同时配置。配置示例：`--comparison_step=1`。仅`--enable_profiling_compare`（仅Db数据）、--enable_operator_compare、`--enable_communication_compare`、`--enable_memory_compare`、--enable_kernel_compare或`--enable_api_compare`开启时，该参数配置生效。 | 是 | 是 |
+| --base_step | 可选 | 基准性能数据step ID，配置后使用基准性能数据对应step的数据进行比对。为整数，需配置实际数据存在的step ID，默认未配置，比对所有性能数据，需要与--comparison_step同时配置。配置示例：`--base_step=1`。仅`--enable_profiling_compare`（仅Db数据）、`--enable_operator_compare`、`--enable_communication_compare`、`--enable_memory_compare`、`--enable_kernel_compare`或`--enable_api_compare`开启时，该参数配置生效。 | 是 | 是 |
+| --comparison_step | 可选 | 比对性能数据step ID，配置后使用比对性能数据对应step的数据进行比对。为整数，需配置实际数据存在的step ID，默认未配置，比对所有性能数据，需要与--base_step同时配置。配置示例：`--comparison_step=1`。仅`--enable_profiling_compare`（仅Db数据）、`--enable_operator_compare`、`--enable_communication_compare`、`--enable_memory_compare`、`--enable_kernel_compare`或`--enable_api_compare`开启时，该参数配置生效。 | 是 | 是 |
 
 #### 4.3.3 比对能力开关
 
@@ -325,7 +325,7 @@ msprof-analyze compare -d [profiling_path] -bp [benchmark_profiling_path] --outp
 | --- | --- | --- | --- | --- |
 | --force | 可选 | 强制执行compare。配置后可强制跳过如下情况：指定的目录、文件的用户属主不属于当前用户，忽略属主判断直接执行；csv文件大于50 GiB、json文件大于50 GiB、db文件大于50 GiB，忽略文件过大判断直接执行。配置该参数表示开启强制执行，默认未配置表示关闭。 | 是 | 是 |
 | --debug | 可选 | 工具执行报错时可打开此开关，日志将输出DEBUG级别信息，便于定位问题。配置该参数表示开启Debug，默认未配置表示关闭。 | 是 | 是 |
-| `-h`或`--help` | 可选 | 在需要查询当前命令附属子命令或相关参数时，给出帮助建议。 | 是 | 是 |
+| -h或--help | 可选 | 在需要查询当前命令附属子命令或相关参数时，给出帮助建议。 | 是 | 是 |
 
 ### 4.4 使用示例
 
@@ -355,7 +355,7 @@ python performance_compare.py ./benchmark_profiling_path ./profiling_path --outp
 
 ### 5.1 自定义比对算子
 
-一般情况下compare功能按照默认配置的算子进行比对，若用户需要对特定算子的性能进行比对和分析，可以通过在[compare_config.ini](../../../msprof_analyze/compare_tools/compare_backend/compare_config/compare_config.ini)文件中配置需要比对的算子名的识别关键词，之后再执行比对操作（msprof-analyze compare），比对结果在结果文件performance_comparison_result_{timestamp}.xlsx中呈现。
+一般情况下compare功能按照默认配置的算子进行比对，若用户需要对特定算子的性能进行比对和分析，可以通过在[compare_config.ini](../../../msprof_analyze/compare_tools/compare_backend/compare_config/compare_config.ini)文件中配置需要比对的算子名的识别关键词，之后再执行比对操作（msprof-analyze compare），比对结果在结果文件performance_comparison_result_*.xlsx中呈现。
 
 配置算子名的识别关键词为算子名称中的一部分，表示只要算子名称中包含该关键词，那么该算子会进行比对。
 
@@ -367,7 +367,7 @@ python performance_compare.py ./benchmark_profiling_path ./profiling_path --outp
 
 其中FA_MASK、CONV_MASK、MATMUL_MASK为GPU和NPU共有的上层应用算子的识别关键词，CUBE_MASK为底层GPU kernel cube识别的关键词，TRANS_MASK为底层NPU转换类kernel识别的关键词。
 
-比对结果分为打印输出和performance_comparison_result_{timestamp}.xlsx两种形式输出，其中打印输出为概要信息，xlsx文件保存详细结果。
+比对结果以打印输出和performance_comparison_result_{timestamp}.xlsx两种形式输出，其中打印输出为概要信息，xlsx文件保存详细结果。
 
 ## 6. 输出结果文件说明
 
@@ -491,7 +491,7 @@ activities配置仅采集NPU数据，不配置experimental_config参数以及其
 
 算子性能比对结果在performance_comparison_result_{timestamp}.xlsx中OperatorCompare和OperatorCompareStatistic的sheet页呈现。
 
-- OperatorCompareStatistic：以算子为粒度的统计呈现，按照算子在device上的总耗时与基准算子的差距值（Diff Duration(ms)列）进行逆序。
+- OperatorCompareStatistic：以算子为粒度的统计呈现，按照算子在device上的总耗时与基准算子的差距值（Diff Duration(ms)列）逆序排列。
 - OperatorCompare：算子比对的明细展示，可以查看每一个算子对应的kernel详情。
 - Diff Ratio：待比对算子在device上执行总耗时 / 基准算子在device上执行总耗时，红色代表劣化。
 - Device Duration(us)：该算子下发到device上执行的所有kernel耗时的总和。
@@ -505,7 +505,7 @@ activities配置仅采集NPU数据，不配置experimental_config参数以及其
 
 算子性能比对结果在performance_comparison_result_*.xlsx中ModuleCompareStatistic、ModuleCompare的sheet页呈现。
 
-当用户采集时开启with_stack开关，会上报python function事件，当比对的双方数据都存在python function的事件时，可进行模块级别的比对。
+当用户采集时开启with_stack开关，会上报Python Function事件，当比对的双方数据都存在Python Function的事件时，可进行模块级别的比对。
 
 ModuleCompareStatistic字段说明：
 
@@ -550,7 +550,7 @@ ModuleCompare字段说明：
 
 ### 6.4 模块性能
 
-模块性能属于算子性能比对的一部分，当比对双方数据都存在python function事件时输出`ModuleCompareStatistic`和`ModuleCompare`。建议先通过`ModuleCompareStatistic`定位劣化模块，再到`ModuleCompare`查看该模块下的算子明细和调用栈。
+模块性能属于算子性能比对的一部分，当比对双方数据都存在Python Function事件时输出`ModuleCompareStatistic`和`ModuleCompare`。建议先通过`ModuleCompareStatistic`定位劣化模块，再到`ModuleCompare`查看该模块下的算子明细和调用栈。
 
 ### 6.5 通信性能
 
@@ -564,7 +564,7 @@ ModuleCompare字段说明：
 
 算子内存比对结果在performance_comparison_result_*.xlsx中MemoryCompare和MemoryCompareStatistic的sheet页呈现。
 
-- MemoryCompareStatistic：以算子为粒度的统计呈现，按照算子占用的总内存与基准算子的差距值（Diff Memory(MB)）进行逆序。
+- MemoryCompareStatistic：以算子为粒度的统计呈现，按照算子占用的总内存与基准算子的差距值（Diff Memory(MB)）逆序排列。
 - MemoryCompare：算子内存比对的明细展示，可以查看每一个算子申请内存的详情。
 - Diff Ratio：待比对算子占用的总内存 / 基准算子占用的总内存，红色代表劣化。
 - Size(KB)：该算子占用的device内存大小，单位KB。
@@ -602,7 +602,7 @@ ModuleCompare字段说明：
 
 API比对结果在performance_comparison_result_*.xlsx中ApiCompare页呈现。
 
-按照api name（API名称）分组统计，统计信息包括：
+按照API Name（API名称）分组统计，统计信息包括：
 
 - Total Duration(ms)：总耗时，单位ms。
 - Self Time(ms)：Self耗时（排除掉子event），单位ms。

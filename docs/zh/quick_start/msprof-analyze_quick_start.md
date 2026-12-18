@@ -1,4 +1,4 @@
-# msprof-analyze 快速入门
+# msprof-analyze快速入门
 
 本文档介绍msprof-analyze性能数据自动分析工具的快速入门流程，涵盖环境准备、性能数据采集、Advisor分析和报告查看，适用于需要在昇腾AI处理器上完成性能瓶颈诊断的用户。
 
@@ -65,7 +65,7 @@ source /dev/stdin <<< "$(dev_id=$(lspci -n -D | grep -o '19e5:d[0-9a-f]\{3\}' | 
 docker pull ${MY_STUDY_VAR_CANN_IMAGE}
 ```
 
-若因处于企业内网导致拉取失败，请参考 [第 3.1 节](#31-docker-镜像在隔离内网的获取方法) 的解决方案。
+若因处于企业内网导致拉取失败，请参考 [第 3.1 节](#31-docker镜像在隔离内网的获取方法) 的解决方案。
 
 #### 2.1.4 宿主机：下载容器启动脚本
 
@@ -93,7 +93,7 @@ cd ~ && curl -fLO --retry 3 https://inst.obs.cn-north-4.myhuaweicloud.com/env/ct
 
 若提示错误或出现容器选择界面，请返回 [第 2.1.2 节](#212-宿主机自动识别并配置镜像环境变量)，确认命令输出 `[PASS]`，再重新启动容器。
 
-#### 2.1.6 容器内：安装 Python 依赖和 msprof-analyze
+#### 2.1.6 容器内：安装Python依赖和msprof-analyze
 
 在容器内执行以下命令：
 
@@ -105,7 +105,7 @@ pip3 install https://gitcode.com/Ascend/pytorch/releases/download/v26.0.0-pytorc
 pip3 install -U msprof-analyze
 ```
 
-若因处于企业内网导致安装失败，请参考 [第 3.3 节](#33-离线安装-python-依赖和-msprof-analyze) 的解决方案。
+若因处于企业内网导致安装失败，请参考 [第 3.3 节](#33-离线安装python依赖和msprof-analyze) 的解决方案。
 
 #### 2.1.7 容器内：验证环境是否安装正确
 
@@ -248,7 +248,7 @@ msprof_{timestamp}_ascend_pt
 └── PROF_XXX
 ```
 
-### 2.3 执行 Advisor 分析
+### 2.3 执行Advisor分析
 
 在容器内执行以下命令，对最新生成的 Profiling 数据进行一次完整的专家建议分析：
 
@@ -304,21 +304,21 @@ docker cp "${CONTAINER_ID}:${ADVISOR_OUTPUT}" ./
 
 下面的示例报告检测出了 DataLoader 数据加载耗时问题，将其标记为最高优先级，并给出了相应的优化建议。
 
-![Advisor 结果示意图](../figures/quick_start_dataloader.png)
+![Advisor 分析报告页面中的DataLoader数据加载耗时问题项，标记为最高优先级并附优化建议](../figures/quick_start_dataloader.png)
 <div style="text-align: center;">
-<strong>图1</strong> Advisor 分析报告示例
+<strong>图1</strong> Advisor分析报告示例
 </div>
 
 **建议按以下顺序解读报告：**
 
 1. **查看总体结论**：确认报告首页是否存在标记为高优先级的性能瓶颈。
 2. **分析问题详情**：仔细阅读问题列表中的问题类型、影响程度以及具体的优化建议。
-3. **定位明细数据**：如需定位算子或 API 层面的具体原因，可打开 `log/mstt_advisor_{timestamp}.xlsx` 结合模块名称深入分析。
-4. **进行调优验证**：根据建议修改训练脚本、数据加载逻辑或通信配置后，重新采集 Profiling 数据并运行 Advisor 验证优化效果。
+3. **定位明细数据**：如需定位算子或 API 层面的具体原因，可打开`log/mstt_advisor_{timestamp}.xlsx`结合模块名称深入分析。
+4. **进行调优验证**：根据建议修改训练脚本、数据加载逻辑或通信配置后，重新采集 Profiling数据并运行Advisor验证优化效果。
 
 > **延伸阅读**：如需了解更多分析维度、参数说明及高级解读技巧，请参阅《[专家建议](../user_guide/advisor_instruct.md)》。
 
-至此，您已掌握 msprof-analyze 性能瓶颈基础分析方法，本次快速入门结束。如需深入了解其功能用法，请参考：
+至此已掌握msprof-analyze性能瓶颈基础分析方法，本次快速入门结束。如需深入了解其功能用法，请参考：
 
 - 《[专家建议](../user_guide/advisor_instruct.md)》
 - 《[性能比对](../user_guide/compare_tool_instruct.md)》
@@ -327,13 +327,13 @@ docker cp "${CONTAINER_ID}:${ADVISOR_OUTPUT}" ./
 
 ## 3. 内网环境无公网访问权限的应对方案
 
-### 3.1 Docker 镜像在隔离内网的获取方法
+### 3.1 Docker镜像在隔离内网的获取方法
 
-**方案一：配置 Docker 代理直接拉取**
+**方案一：配置Docker代理直接拉取**
 
-适用于大多数 Linux 发行版且 Docker 版本 ≥ 18.0 的环境（不保证所有场景兼容）。若遇异常，请结合实际情况调整。
+适用于大多数Linux发行版且Docker版本 ≥ 18.0的环境（不保证所有场景兼容）。若遇异常，请结合实际情况调整。
 
-编辑 Docker 服务代理配置文件 `/etc/systemd/system/docker.service.d/http-proxy.conf`，内容示例如下（请根据实际环境替换用户名、密码、代理地址及端口）：
+编辑 Docker 服务代理配置文件`/etc/systemd/system/docker.service.d/http-proxy.conf`，内容示例如下（请根据实际环境替换用户名、密码、代理地址及端口）：
 
 ```text
 [Service]
@@ -342,18 +342,18 @@ Environment="HTTPS_PROXY=http://username:password@proxy.example.com:8080"
 Environment="NO_PROXY=localhost,127.0.0.1,.example.com"
 ```
 
-保存后重载并重启 Docker 服务：
+保存后重载并重启Docker服务：
 
 ```bash
 sudo systemctl daemon-reload
 sudo systemctl restart docker
 ```
 
-随后即可正常执行 `docker pull`。
+随后即可正常执行docker pull。
 
 **方案二：离线导入 CANN 镜像**
 
-如果代理方案不可行，请先在内网 NPU 服务器上执行 [第 2.1.2 节](#212-宿主机自动识别并配置镜像环境变量)，记录 `MY_STUDY_VAR_CANN_IMAGE` 的完整值。然后在具备公网访问能力且 CPU 架构相同的中转机上执行以下命令，将第一行的值替换为刚才记录的镜像地址：
+如果代理方案不可行，请先在内网NPU服务器上执行[第 2.1.2 节](#212-宿主机自动识别并配置镜像环境变量)，记录`MY_STUDY_VAR_CANN_IMAGE`的完整值。然后在具备公网访问能力且CPU架构相同的中转机上执行以下命令，将第一行的值替换为刚才记录的镜像地址：
 
 ```bash
 CANN_IMAGE='完整镜像地址'
@@ -361,18 +361,18 @@ docker pull "${CANN_IMAGE}"
 docker save -o cann.tar "${CANN_IMAGE}"
 ```
 
-将 `cann.tar` 通过 U 盘等方式传输至内网服务器后，在内网服务器执行以下命令加载：
+将`cann.tar`通过 U 盘等方式传输至内网服务器后，在内网服务器执行以下命令加载：
 
 ```bash
 docker load -i cann.tar
 docker images | grep cann
 ```
 
-加载完成后，按照 [第 3.2 节](#32-传输容器启动脚本) 传输容器启动脚本，再返回 [第 2.1.5 节](#215-宿主机启动容器) 启动容器。如果已切换宿主机 Shell，请重新执行 [第 2.1.2 节](#212-宿主机自动识别并配置镜像环境变量) 中的命令以恢复镜像环境变量。
+加载完成后，按照[第 3.2 节](#32-传输容器启动脚本)传输容器启动脚本，再返回[第 2.1.5 节](#215-宿主机启动容器)启动容器。如果已切换宿主机Shell，请重新执行[第 2.1.2 节](#212-宿主机自动识别并配置镜像环境变量)中的命令以恢复镜像环境变量。
 
 ### 3.2 传输容器启动脚本
 
-在可访问当前网页的浏览器中输入如下链接，下载 `ctr_in.py` 脚本文件，并将其手动复制至内网服务器的 `~/` 目录：
+在可访问当前网页的浏览器中输入如下链接，下载`ctr_in.py`脚本文件，并将其手动复制至内网服务器的`~/`目录：
 
 ```text
 https://inst.obs.cn-north-4.myhuaweicloud.com/env/ctr_in.py
@@ -386,24 +386,24 @@ chmod +x ctr_in.py
 ls -l ctr_in.py
 ```
 
-确认 `ctr_in.py` 存在且具有执行权限后，返回 [第 2.1.5 节](#215-宿主机启动容器) 启动容器。
+确认`ctr_in.py`存在且具有执行权限后，返回[第 2.1.5 节](#215-宿主机启动容器)启动容器。
 
-### 3.3 离线安装 Python 依赖和 msprof-analyze
+### 3.3 离线安装Python依赖和msprof-analyze
 
-优先使用内网 pip 源安装依赖。若没有可用的内网软件源，请在具备公网访问能力，且 CPU 架构和 Python 版本均与内网 NPU 服务器相同的中转环境中，按以下方式下载所需安装包：
+优先使用内网pip源安装依赖。若没有可用的内网软件源，请在具备公网访问能力且CPU架构和Python版本均与内网NPU服务器相同的中转环境中，按以下方式下载所需安装包：
 
 ```bash
 mkdir -p offline_wheels
-python3 -m pip download xxx --dest offline_wheels # xxx 为需要下载的包名
+python3 -m pip download xxx --dest offline_wheels # xxx为需要下载的包名
 ```
 
-将 `offline_wheels` 目录传输到内网服务器并复制到容器的用户主目录，然后在容器内执行：
+将`offline_wheels`目录传输到内网服务器并复制到容器的用户主目录，然后在容器内执行：
 
 ```bash
-pip3 install --no-index --find-links="${HOME}/offline_wheels" xxx # xxx 为需要安装的包名
+pip3 install --no-index --find-links="${HOME}/offline_wheels" xxx # xxx为需要安装的包名
 ```
 
-安装完成后，返回 [第 2.1.7 节](#217-容器内验证环境是否安装正确) 执行验证命令，无需再次执行联网安装命令。
+安装完成后，返回[第 2.1.7 节](#217-容器内验证环境是否安装正确)执行验证命令，无需再次执行联网安装命令。
 
 ## 4. 常见问题（FAQ）
 
@@ -411,16 +411,16 @@ pip3 install --no-index --find-links="${HOME}/offline_wheels" xxx # xxx 为需�
 
 在宿主机执行以下任一命令：
 
-**方法一（推荐）**：执行 `~/ctr_in.py`，交互式选择目标容器（若仅有一个容器则自动进入）。
+**方法一（推荐）**：执行`~/ctr_in.py`，交互式选择目标容器（若仅有一个容器则自动进入）。
 
-**方法二（原生命令）**：执行 `docker exec -it <container_name> bash`（请替换为实际容器名称）。
+**方法二（原生命令）**：执行`docker exec -it <container_name> bash`（请替换为实际容器名称）。
 
-### 4.2 执行 Docker 命令遇到 permission denied 类错误提示？
+### 4.2 执行Docker命令遇到permission denied类错误提示？
 
-可能当前用户未加入 Docker 用户组，可使用 root 权限在宿主机执行：
+可能当前用户未加入Docker用户组，可使用root权限在宿主机执行：
 
 ```bash
 sudo usermod -aG docker <当前用户名>
 ```
 
-执行后需要重新登录当前用户会话，或执行 `newgrp docker` 使用户组变更立即生效。不建议以 root 身份进行日常操作。
+执行后需要重新登录当前用户会话，或执行newgrp docker使用户组变更立即生效。不建议以root身份进行日常操作。

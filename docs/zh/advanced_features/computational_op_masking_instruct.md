@@ -1,12 +1,12 @@
 # 集群算子掩盖线性度分析
 
-本文档介绍集群算子掩盖线性度分析功能，提供集群训练过程中不同并行场景下算子掩盖耗时的分析，涵盖计算与通信各部分，帮助用户定位性能瓶颈，适用于使用msprof-analyze分析集群性能数据的用户。
+本文档介绍集群算子掩盖线性度分析的用途与用法：以step为粒度统计通信算子被计算算子掩盖的耗时与比例，并可对比集群内各卡指标差异定位性能瓶颈，适用于使用msprof-analyze分析集群性能数据的用户。
 
 ## 1. 简介
 
 大集群场景涉及多个计算节点，数据量大，单卡维度的性能数据统计与分析无法评估整体集群算子运行情况的掩盖程度。
 
-集群算子掩盖线性度分析（computational_op_masking）提供了集群训练过程中不同并行场景下，算子掩盖耗时的分析功能，包括计算、通信各部分，帮助用户找到性能瓶颈。
+集群算子掩盖线性度分析（computational_op_masking）提供了集群训练过程中不同并行场景下，算子掩盖耗时的分析功能，包括计算、通信各部分，帮助用户定位性能瓶颈。
 
 ## 2. 使用前准备
 
@@ -35,9 +35,9 @@ msprof-analyze -m computational_op_masking [--export_type <export_type>] [--step
 | 参数                | 可选/必选 | 说明                                                                                   |
 |-------------------|-------|--------------------------------------------------------------------------------------|
 | -m                | 必选    | 设置为computational_op_masking，启动集群算子掩盖线性度分析。                                      |
-| --export_type     | 可选    | 输出文件类型，当前场景仅支持配置为 `db`。                           |
-| --step_id         | 可选    | 设置step ID取该step结果进行保存，不设置默认输出所有step的结果。                                                 |
-| --parallel_types  | 可选    | 设置不同并行模式下，通信算子被计算算子掩盖的程度。例如："edp,dp;dp;edp" 实际含义：[('edp','dp'), ('dp',), ('edp',)] |
+| --export_type     | 可选    | 输出文件类型，当前场景仅支持配置为db。                           |
+| --step_id         | 可选    | 设置step ID取该step结果进行保存。默认未配置，表示输出所有step的结果。配置示例：--step_id=1。 |
+| --parallel_types  | 可选    | 定义通信算子在时间轴上的并行关系，用于计算通信掩盖率。<br>配置格式：由分号`;`分隔多个并行阶段，每个阶段由逗号`,`分隔多个并行组（混合并行），例如：--parallel_types "tp,dp;dp"。<br>该参数取值可在采集的性能数据文件ascend_pytorch_profiler_{Rank_ID}.db中的META_DATA表parallel_group_info字段的group_name值获取。 |
 | -d                | 必选    | 集群性能数据文件父目录路径。                                                                         |
 | -o   | 可选      | 分析结果输出路径，默认输出在-d参数指定的目录下。               |
 
@@ -48,7 +48,7 @@ msprof-analyze -m computational_op_masking [--export_type <export_type>] [--step
 执行集群算子掩盖线性度分析。
 
 ```bash
-msprof-analyze -m computational_op_masking --export_type db --step_id 11 --parallel_types "edp,dp;dp;edp" -d ./xxx/cluster_data -o ./xxx/output_path
+msprof-analyze -m computational_op_masking --export_type db --step_id 11 --parallel_types "tp,dp;dp" -d ./xxx/cluster_data -o ./xxx/output_path
 ```
 
 **输出说明**
@@ -74,5 +74,5 @@ ComputationalOperatorMaskingLinearity表字段如下：
 
 **输出结果分析**
 
-* 通过分析计算、通信找到性能瓶颈。
-* 通过比较集群内各卡耗时指标差异，定位性能问题。例如，computing计算耗时波动显著，通常表明存在卡间不同步、计算卡性能不均的情况，而通信传输耗时差异过大时，则需优先排查参数面网络是否存在拥塞或配置异常。
+* 通过分析计算、通信定位性能瓶颈。
+* 通过比较集群内各卡耗时指标差异，定位性能问题。例如，计算（computing）耗时波动显著，通常表明存在卡间不同步、计算卡性能不均的情况，而通信传输耗时差异过大时，则需优先排查参数面网络是否存在拥塞或配置异常。

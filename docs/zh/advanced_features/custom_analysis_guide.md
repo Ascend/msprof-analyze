@@ -107,7 +107,7 @@
               self._query = QUERY
       ```
 
-      使用样例：df = HcclSumExport(profiler_db_path, analysis_class).read_export_db()，返回的数据类型是dataframe。
+      使用样例：df = HcclSumExport(profiler_db_path, analysis_class).read_export_db()，返回的数据类型是DataFrame。
 
 4. 为分析规则增加扩展参数。
 

@@ -1,5 +1,7 @@
 # 算子 MBU 分析
 
+本文档介绍算子MBU分析（`operator_mbu`）功能，通过Profiling数据分析关键算子的模型带宽利用率，输出kernel级访存字节与实测带宽明细，适用于需要定位算子访存效率瓶颈的性能分析人员。
+
 ## 1. 简介
 
 算子 MBU 分析（`operator_mbu`）通过 Profiling 数据分析关键算子的模型带宽利用率（Model Bandwidth Utilization，MBU），帮助识别核心算子对芯片理论 HBM 带宽的利用程度。
@@ -52,7 +54,7 @@ prof = torch_npu.profiler.profile(
 **命令格式**
 
 ```bash
-msprof-analyze -m operator_mbu -d <profiling_path> [-o <output_path>] [--export_type <export_type>] [--chip_peak_bandwidth <GB/s>]
+msprof-analyze -m operator_mbu -d <profiling_path> [-o <output_path>] [--export_type <export_type>] [--chip_peak_bandwidth <GB/s>] [--step_id <step_id>]
 ```
 
 **参数说明**
@@ -141,8 +143,8 @@ access_bytes = Σ输入张量字节 + Σ输出张量字节
 MBU 计算公式如下：
 
 ```text
-achieved_bandwidth = access_bytes / (kernelDuration(ns) * 1e-9)
-mbu = achieved_bandwidth / chipPeakBandwidth
+achieved_bandwidth = access_bytes / (kernel_duration(ns) * 1e-9)
+mbu = achieved_bandwidth / chip_peak_bandwidth
 ```
 
 其中 `chipPeakBandwidth` 来自 `--chip_peak_bandwidth` 参数（GB/s，内部换算为 Byte/s 参与计算）。输出结果中的实测带宽与芯片峰值带宽均以 GB/s 输出，MBU 比值为无量纲。当 kernel 时长或访存字节非法（小于等于 0）时，该 kernel 不计入结果；解析侧仅去除完全重复的查询记录，保留 `globalTaskId` 不同的并发任务。未传入 `--chip_peak_bandwidth` 时，MBU 与 Chip Peak Bandwidth 列留空，仅输出访存字节与实测带宽。计算阶段保留原始精度，输出时带宽保留两位小数、MBU 保留四位小数。

@@ -4,11 +4,11 @@
 
 ## 1. 简介
 
-`cluster_analyse` 是面向集群场景的分析工具，基础功能涵盖通信域的迭代内耗时分析、通信时间分析和通信矩阵分析，可用于定位慢卡、慢节点及慢链路问题。生成的交付件推荐在 `MindStudio Insight` 中可视化查看，典型应用场景有：
+cluster_analyse是面向集群场景的分析工具，基础功能涵盖通信域的迭代内耗时分析、通信时间分析和通信矩阵分析，可用于定位慢卡、慢节点及慢链路问题。生成的交付件推荐在MindStudio Insight中可视化查看，典型应用场景有：
 
-- **判断是否存在慢卡或负载不均衡**：对比各 rank 或 stage 的计算时间、通信时间、空闲时间。如果同类时间差异超过 5%，可进一步排查慢卡或通信瓶颈。
-- **判断是否存在慢链路或带宽异常**：查看 rank 间的链路类型（LOCAL/HCCS/PCIe/RDMA）和传输带宽。同一类链路间的带宽应基本持平，差异明显时可定位到具体慢链路。
-- **定位耗时集中的通信算子或通信域**：查看通信算子的耗时分布和通信域内的 rank 范围，快速锁定异常通信操作。
+- **判断是否存在慢卡或负载不均衡**：对比各rank或stage的计算时间、通信时间、空闲时间。如果同类时间差异超过 5%，可进一步排查慢卡或通信瓶颈。
+- **判断是否存在慢链路或带宽异常**：查看rank间的链路类型（LOCAL/HCCS/PCIE/RDMA）和传输带宽。同一类链路间的带宽应基本持平，差异明显时可定位到具体慢链路。
+- **定位耗时集中的通信算子或通信域**：查看通信算子的耗时分布和通信域内的rank范围，快速锁定异常通信操作。
 
 ## 2. 使用前准备
 
@@ -18,7 +18,7 @@
 
 ### 2.2 数据准备
 
-当前集群分析能力支持以下 4 类 profiling 数据作为输入：
+当前集群分析能力支持以下4类 profiling 数据作为输入：
 
 | 采集工具 | 支持的结果类型 | 采集指南                                                                                                                                          |
 | --- | --- |-----------------------------------------------------------------------------------------------------------------------------------------------|
@@ -27,7 +27,7 @@
 | MindSpore Profiler | text、db | 《[MindSpore调优工具](https://gitcode.com/Ascend/docs/blob/master/MindStudio/master/zh/menu/mindspore_profiler_user_guide.md)》 |
 | msMonitor | db | 《[msMonitor](https://gitcode.com/Ascend/msmonitor/blob/master/docs/zh/quick_start/msmonitor_quick_start.md)》                                                                              |
 
-下面以 Ascend PyTorch Profiler 为例说明输入数据要求。
+下面以Ascend PyTorch Profiler为例说明输入数据要求。
 
 #### 2.2.1 采集配置
 
@@ -41,9 +41,9 @@ experimental_config = torch_npu.profiler._ExperimentalConfig(
 
 #### 2.2.2 数据格式
 
-Ascend PyTorch Profiler 支持以下两种结果格式，二者满足其一即可。建议优先使用 db 格式性能数据，处理效率更高。
+Ascend PyTorch Profiler支持以下两种结果格式，二者满足其一即可。建议优先使用 db 格式性能数据，处理效率更高。
 
-##### 2.2.2.1 db 格式性能数据
+##### 2.2.2.1 db格式性能数据
 
 打开某张卡采集到的 *_ascend_pt 目录，正常可用的 db 类型性能数据通常应包含以下目录和文件：
 
@@ -61,9 +61,9 @@ Ascend PyTorch Profiler 支持以下两种结果格式，二者满足其一即�
 >
 > 对于超大集群性能数据需要汇总分析的场景，由于数据量较大，转储的代价高，支持单独保存 `analysis.db` 和 `profiler_info_*.json` 文件（须保留原有目录结构）进行 `msprof-analyze cluster` 分析，以此节省文件转储耗时，完成基本的性能分析。
 
-##### 2.2.2.2 text 格式性能数据
+##### 2.2.2.2 text格式性能数据
 
-已有 text 类型结果时，也可以直接作为输入。打开某张卡采集到的 *_ascend_pt 目录，可用的 text 类型结果必须包含以下目录和文件：
+已有text类型结果时，也可以直接作为输入。打开某张卡采集到的 *_ascend_pt 目录，可用的 text 类型结果必须包含以下目录和文件：
 
 ```text
 *_ascend_pt # 单卡性能数据文件
@@ -76,13 +76,13 @@ Ascend PyTorch Profiler 支持以下两种结果格式，二者满足其一即�
 
 ### 2.3 集群输入目录要求
 
-集群分析时，`-d` 参数应指向集群性能数据根目录，根目录下需包含多张卡、同一次采集得到的 profiling 子目录。为保证分析结果准确，集群路径需满足：
+集群分析时，`-d` 参数应指向集群性能数据根目录，根目录下需包含多张卡、同一次采集得到的profiling子目录。为保证分析结果准确，集群路径需满足：
 
-* 只包含同一次采集的全量卡数据，避免混入不同批次或缺失部分 rank。
-* 每张卡对应一个 profiling 子目录，目录名保持采集工具生成的原始格式（如 Ascend PyTorch Profiler 的 `_ascend_pt`、MindSpore Profiler 的 `_ascend_ms`），不要重命名。
-* 每个子目录内保留 `ASCEND_PROFILER_OUTPUT` 目录和 `profiler_info_{rank_id}.json` 文件，工具据此识别 rank，无需在目录名中额外添加 rank 标识。
+* 只包含同一次采集的全量卡数据，避免混入不同批次或缺失部分rank。
+* 每张卡对应一个profiling子目录，目录名保持采集工具生成的原始格式（如 Ascend PyTorch Profiler 的 `_ascend_pt`、MindSpore Profiler 的 `_ascend_ms`），不要重命名。
+* 每个子目录内保留 `ASCEND_PROFILER_OUTPUT` 目录和 `profiler_info_{rank_id}.json` 文件，工具据此识别rank，无需在目录名中额外添加 rank 标识。
 
-若混入不同批次数据或缺失部分 rank，通信矩阵的 `src_rank`、`dst_rank` 映射可能不准确，并伴有 warning 输出。
+若混入不同批次数据或缺失部分rank，通信矩阵的 `src_rank`、`dst_rank` 映射可能不准确，并伴有 warning 输出。
 
 推荐的输入目录示例如下：
 
@@ -182,14 +182,14 @@ python3 cluster_analysis.py -m all -d ./cluster_data -o ./output
 
 **推荐查看路径**
 
-1. 分析完成后，强烈建议将整个 `cluster_analysis_output` 文件夹导入 MindStudio Insight。
-2. 在集群概览页查看 rank/stage 维度的计算、通信、空闲和 Bubble 耗时，优先判断是否存在慢卡或 stage 间负载不均衡。
-3. 在通信矩阵页查看 rank 间链路类型、通信大小、带宽和传输时间，判断是否存在慢链路或异常带宽。
+1. 分析完成后，强烈建议将整个 `cluster_analysis_output` 文件夹导入MindStudio Insight。
+2. 在集群概览页查看rank/stage维度的计算、通信、空闲和 Bubble 耗时，优先判断是否存在慢卡或 stage 间负载不均衡。
+3. 在通信矩阵页查看rank间链路类型、通信大小、带宽和传输时间，判断是否存在慢链路或异常带宽。
 4. 需要进一步定位通信算子或通信域时，在可视化页面中查看通信耗时明细和通信域信息。
 
 **推荐查看工具**
 
-推荐使用 MindStudio Insight 工具导入生成的 `cluster_analysis_output` 文件夹进行可视化展示，如下图所示。具体使用方法请参见《[MindStudio Insight用户指南](https://gitcode.com/Ascend/msinsight/blob/master/docs/zh/user_guide/overview.md)》。
+推荐使用MindStudio Insight工具导入生成的 `cluster_analysis_output` 文件夹进行可视化展示，如下图所示。具体使用方法请参见《[MindStudio Insight用户指南](https://gitcode.com/Ascend/msinsight/blob/master/docs/zh/user_guide/overview.md)》。
 
 ![img](../figures/cluster_summary.png)
     <div style="text-align: center;">
@@ -225,11 +225,11 @@ python3 cluster_analysis.py -m all -d ./cluster_data -o ./output
 | PP Index | 数据按照并行策略切分后所属 PP 组的索引，未采集则不显示。 |
 | TP Index | 数据按照并行策略切分后所属 TP 组的索引，未采集则不显示。 |
 
-排查时可先筛选 Type 为 `stage`，判断 stage 间是否存在明显耗时差异；再筛选 Type 为 `rank`，判断单卡 rank 是否异常。理论上同类时间应基本持平，最大值和最小值差异超过 5% 时，可重点排查慢卡、负载不均衡、host bound 或通信耗时占比过高。
+排查时可先筛选Type为 `stage`，判断 stage 间是否存在明显耗时差异；再筛选 Type 为 `rank`，判断单卡 rank 是否异常。理论上同类时间应基本持平，最大值和最小值差异超过 5% 时，可重点排查慢卡、负载不均衡、host bound 或通信耗时占比过高。
 
 #### 4.3.2 cluster_communication_matrix.json
 
-数据解析模式为 `communication_matrix` 或 `all` 时可生成。该文件记录 rank 间通信矩阵信息，建议优先在 MindStudio Insight 通信矩阵页查看；脚本化处理时可关注如下结构：
+数据解析模式为 `communication_matrix` 或 `all` 时可生成。该文件记录rank间通信矩阵信息，建议优先在 MindStudio Insight 通信矩阵页查看；脚本化处理时可关注如下结构：
 
 ```json
 {
@@ -254,15 +254,15 @@ python3 cluster_analysis.py -m all -d ./cluster_data -o ./output
 
 #### 4.3.3 cluster_communication.json
 
-数据解析模式为 `communication_time` 或 `all` 时可生成。该文件记录通信耗时明细，可用于脚本化提取通信算子耗时、通信域和 rank 范围。若 `cluster_step_trace_time.csv` 中通信耗时占比较高，可结合该文件进一步定位耗时集中的通信算子或通信域。
+数据解析模式为 `communication_time` 或 `all` 时可生成。该文件记录通信耗时明细，可用于脚本化提取通信算子耗时、通信域和rank范围。若 `cluster_step_trace_time.csv` 中通信耗时占比较高，可结合该文件进一步定位耗时集中的通信算子或通信域。
 
 #### 4.3.4 communication_group.json
 
-该文件记录通信域信息。`collective` 表示集合通信域，`P2P` 表示点对点通信域。需要确认通信域包含哪些 rank，或需要理解通信算子和通信域的对应关系时，可结合 `cluster_communication.json` 使用。
+该文件记录通信域信息。`collective` 表示集合通信域，`P2P` 表示点对点通信域。需要确认通信域包含哪些rank，或需要理解通信算子和通信域的对应关系时，可结合 `cluster_communication.json` 使用。
 
 #### 4.3.5 cluster_analysis.db
 
-db 格式性能数据解析后生成的集群分析数据库，用于支撑 MindStudio Insight 可视化展示，也可用于后续数据库分析。集群分析生成表如下：
+db格式性能数据解析后生成的集群分析数据库，用于支撑 MindStudio Insight 可视化展示，也可用于后续数据库分析。集群分析生成表如下：
 
 | 表名 | 生成场景                                                       | 用途 |
 | --- |------------------------------------------------------------| --- |
@@ -273,7 +273,7 @@ db 格式性能数据解析后生成的集群分析数据库，用于支撑 Mind
 | `ClusterCommunicationBandwidth` | db 格式性能数据，执行 `communication_time` 或 `all`，且具备带宽记录 | 记录集群维度通信带宽、包大小分布和传输耗时汇总信息。 |
 | `ClusterCommunicationMatrix` | db 格式性能数据，执行 `communication_matrix` 或 `all`，且具备有效矩阵数据       | 记录集群维度 rank 间通信矩阵信息。 |
 
-不同采集工具、采集级别、`--mode` 取值和原始 profiling 数据完整度会影响实际生成的表。若某类原始数据缺失，对应表可能不会生成。
+不同采集工具、采集级别、`--mode` 取值和原始profiling数据完整度会影响实际生成的表。若某类原始数据缺失，对应表可能不会生成。
 
 ##### 4.3.5.1 ClusterBaseInfo
 
@@ -329,7 +329,7 @@ db 格式性能数据解析后生成的集群分析数据库，用于支撑 Mind
 | synchronization_time_ratio | 同步耗时占比，有效值为 0 到 1 的小数，不可用时为 -1。 |
 | wait_time_ratio | 等待耗时占比，有效值为 0 到 1 的小数，不可用时为 -1。              |
 
-配置Level0采集性能数据时，transit_time、wait_time、synchronization_time、idle_time 未采集，synchronization_time_ratio、wait_time_ratio不可用，均显示为-1。
+配置Level0采集性能数据时，transit_time、wait_time、synchronization_time、idle_time未采集，synchronization_time_ratio、wait_time_ratio不可用，均显示为-1。
 
 ##### 4.3.5.5 ClusterCommunicationBandwidth
 

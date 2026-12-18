@@ -59,8 +59,8 @@ msprof-analyze需要传入采集的性能数据文件夹，支持输入路径为
 msprof-analyze advisor命令行包含如下三个子命令：
 
 - `all`：总体性能瓶颈，包含下表中所有功能。
-- `computation`：计算瓶颈，包含下表中 computation 和 Kernel compare 功能。
-- `schedule`：调度瓶颈，包含下表中 schedule 和 API compare 功能。
+- `computation`：计算瓶颈，包含下表中computation和Kernel compare功能。
+- `schedule`：调度瓶颈，包含下表中schedule和API compare功能。
 
 下表中字段为advisor的完整功能点，由`all`、`computation`和`schedule`控制启动。
 
@@ -206,13 +206,13 @@ advisor会输出终端简略建议，并生成HTML报告和XLSX明细文件。�
 | 2 | comparison | Kernel/API对比差异 | 查看差异最大的Kernel或API，HTML仅展示Top 10，详细数据看XLSX |
 | 3 | performance problem analysis | memory、communication、computation、dataloader、schedule等具体问题 | 按High、Medium、Low优先级处理，结合堆栈、算子、API或通信项定位代码与配置 |
 
-如下图所示，工具会从集群、单卡性能拆解、调度和计算等维度进行问题诊断并给出相应的调优建议。并通过红、黄、绿色块表示问题优先级，分别为High（高）、Medium（中）、Low（低）。
+如下图所示，工具会从集群、单卡性能拆解、调度和计算等维度进行问题诊断并给出相应的调优建议，并通过红、黄、绿色块表示问题优先级，分别为High（高）、Medium（中）、Low（低）。
 
 ![输入图片说明](../figures/cluster.png)
 
 ### 5.2 场景一：无标杆（无-bp）
 
-无标杆是指执行msprof-analyze advisor时，未配置`-bp`参数，会根据是否为集群性能数据，且集群中各卡的computing time和free time耗时差异判断是否进行kernel和API性能数据的对比，以慢卡数据为标杆数据，快卡数据为待比对数据。
+无标杆是指执行msprof-analyze advisor时，未配置`-bp`参数，会根据是否为集群性能数据，且集群中各卡的computing time和free time耗时差异判断是否进行Kernel和API性能数据的对比，以慢卡数据为标杆数据，快卡数据为待比对数据。
 
 #### 5.2.1 overall模块
 
@@ -274,7 +274,7 @@ performance problem analysis模块包含memory、communication、computation、d
 
 ### 5.3 场景二：有标杆（有-bp）
 
-有标杆是指执行msprof-analyze advisor时，配置`-bp`参数，指定基准性能数据进行比对。
+有标杆是指执行msprof-analyze advisor时，配置`-bp`参数，指定标杆性能数据进行比对。
 
 #### 5.3.1 overall模块
 
@@ -315,7 +315,7 @@ performance problem analysis模块包含memory、communication、computation、d
 
 #### 5.4.1 computation模块问题速查
 
-computation模块从device计算性能维度进行分析，能够识别AICPU、动态Shape、AI Core Performance Analysis、Block Dim、算子瓶颈、融合算子图、AI Core算子降频分析等问题并给出相应建议。按照报告进行调优即可。
+computation模块从Device计算性能维度进行分析，能够识别AICPU、动态Shape、AI Core Performance Analysis、Block Dim、算子瓶颈、融合算子图、AI Core算子降频分析等问题并给出相应建议。按照报告进行调优即可。
 
 | 问题类型 | 识别内容 | 使用建议 |
 | --- | --- | --- |
@@ -339,7 +339,7 @@ computation模块从device计算性能维度进行分析，能够识别AICPU、�
 
 上图中torch_npu.npu.set_compile_mode接口介绍请参见[torch_npu.npu.set_compile_mode](https://gitcode.com/Ascend/op-plugin/blob/master/docs/zh/custom_APIs/torch_npu-npu/%EF%BC%88beta%EF%BC%89torch_npu-npu-set_compile_mode.md)；AICPU算子替换样例可参考《[AICPU 算子替换样例](../aicpu_operator_replacement_example.md)》。
 
-当存在pp stage（流水线并行）时，computation会按stage分析，每个stage就是一个流水线切分，比如0\~7卡为stage-0、8\~15卡为stage-1。
+当存在PP stage（流水线并行）时，computation会按stage分析，每个stage就是一个流水线切分，比如0\~7卡为stage-0、8\~15卡为stage-1。
 
 ![computation_2](../figures/computation_2.png)
 
@@ -389,7 +389,7 @@ schedule模块包含GC Analysis、亲和API、aclopCompile、SyncBatchNorm、Syn
 | Synchronize Stream Issues | 流同步检测 | 根据堆栈修改对应代码，消除不必要同步流 |
 | Fusible Operator Analysis | 检测具有Host瓶颈或者MTE瓶颈的算子序列 | 用于代码优化或开发可融合算子 |
 
-Fusible Operator Analysis解析结果打印展示并保存在`mstt_advisor_{timestamp}.xlsx`文件中，包含“基于host瓶颈的算子序列分析”和“基于mte瓶颈的算子序列分析”页签，如下图：
+Fusible Operator Analysis解析结果打印展示并保存在`mstt_advisor_{timestamp}.xlsx`文件中，包含“基于Host瓶颈的算子序列分析”和“基于MTE瓶颈的算子序列分析”页签，如下图：
 
 ![Fusible_Operator_Analysis](../figures/Fusible_Operator_Analysis.png)
 
@@ -525,7 +525,7 @@ msprof-analyze advisor all -d /path/to/profiling_data/
 
 **Q2：没有标杆数据能不能分析？**
 
-可以。不配置`-bp`就是无标杆场景。工具会根据性能数据中的computing time和free time判断是否进行kernel和API性能数据对比，以慢卡数据为标杆数据，快卡数据为待比对数据。
+可以。不配置`-bp`就是无标杆场景。工具会根据性能数据中的computing time和free time判断是否进行Kernel和API性能数据对比，以慢卡数据为标杆数据，快卡数据为待比对数据。
 
 **Q3：有标杆数据时怎么运行？**
 
