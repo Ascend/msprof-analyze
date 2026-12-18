@@ -13,8 +13,8 @@ After running `msprof-analyze cluster -d <profiling_path>`, the message `missing
 ### Resolution
 
 1. Check whether `analysis.db` exists in the `ASCEND_PROFILER_OUTPUT` directory of each rank subdirectory (for MindSpore and msProf data, the file is `communication_analyzer.db`) to determine whether it is missing for all ranks or only some ranks.
-2. Check whether communication (HCCL) operator data collection is enabled in the collection command or configuration. If it is not enabled, the absence of communication-related analysis items is expected behavior. To obtain communication domain analysis results, collect the data again.
-3. Check whether the directory structure meets the [cluster input directory requirements](../user_guide/cluster_analyse_instruct.md#23-requirements-for-the-cluster-input-directory): `-d` points to the cluster root directory, each device has one profiling subdirectory, and each subdirectory retains `ASCEND_PROFILER_OUTPUT` and `profiler_info_{rank_id}.json`.
+2. Check whether communication (HCCL) operator data collection is enabled in the collection command or configuration. If it is not enabled, the absence of communication-related analysis items is expected behavior. To obtain communication group analysis results, collect the data again.
+3. Check whether the directory structure meets the [cluster input directory requirements](../user_guide/cluster_analyse_instruct.md#23-requirements-for-the-cluster-input-directory): `-d` points to the cluster root directory, each rank has one profiling subdirectory, and each subdirectory retains `ASCEND_PROFILER_OUTPUT` and `profiler_info_{rank_id}.json`.
 4. If communication data collection is enabled, check whether `analysis.db` is missing during data transfer or copy (for example, only `ascend_pytorch_profiler_{rank_id}.db` is copied), and whether the complete set of files with the same name is retained for each rank.
 
 ## "Cannot determine rank_id for the following paths" is reported during cluster analysis

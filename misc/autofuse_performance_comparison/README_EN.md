@@ -19,7 +19,7 @@ Only the TensorFlow framework is supported.
 - Run the build script:
 
     ```shell
-    git clone https://gitcode.com/Ascend/msprof-analyze -b master
+    git clone https://gitcode.com/Ascend/msprof-analyze -b 26.3.0
     cd msprof-analyze
     # Install dependencies
     pip install -r requirements.txt
@@ -38,7 +38,7 @@ Only the TensorFlow framework is supported.
     export AUTOFUSE_FLAGS="--enable_autofuse=true"
     ```
 
-    For details, see [AutoFuse Enabling Method](https://gitcode.com/cann/ge/tree/master/docs/en/user_guides/graph_dev/autofuse/autofuse_enable.md).
+    For details, see [AutoFuse Enabling Method](https://gitcode.com/cann/ge/blob/9.3.0/docs/en/user_guides/graph_dev/autofuse/autofuse_enable.md).
 
 2. Run the TensorFlow model with both data dump and automatic fusion enabled to obtain the dump data and computational graph files whose names end with `_Build.txt`.
 
@@ -53,7 +53,7 @@ Only the TensorFlow framework is supported.
         export DUMP_GRAPH_PATH=<dump_path>
         ```
 
-        For details about these environment variables, see [Environment Variable List](https://www.hiascend.com/document/detail/en/CANNCommunityEdition/latest/maintenref/envvar/envref_07_0001.html).
+        For details about these environment variables, see [Environment Variable List](https://gitcode.com/cann/docs/blob/9.3.0/docs/en/env-vars/intro.md).
 
 3. Process the data.
 
@@ -121,7 +121,7 @@ The output results of GE automatic fusion performance comparison are presented i
 | Duration(us) | Execution duration of the fused operator (μs) |
 | Duration Diff Ratio | Ratio of the execution duration of the fused operator to the total execution duration of the original operators, in percentage |
 
-For details about other table columns, see the field descriptions when `aic_metrics` is set to `PipeUtilization` in the [op_summary](https://gitcode.com/Ascend/msprof/blob/master/docs/en/user_guide/profile_data_file_references.md#op_summary-operator-details).
+For details about other table columns, see the field descriptions when `aic_metrics` is set to `PipeUtilization` in the [op_summary](https://gitcode.com/Ascend/msprof/blob/26.3.0/docs/en/user_guide/profile_data_file_references.md#op_summary-operator-details).
 
 **Output Analysis**
 

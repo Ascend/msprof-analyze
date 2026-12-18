@@ -91,7 +91,7 @@ _Describe the position of the feature in the system and peripheral interfaces, a
 
 Interaction analysis with other requirements and features: Only the independent breakdown module of msprof-analyze is involved.
 
-Platform difference analysis: Windows/Linux
+Platform difference analysis: Windows/Linux.
 
 Compatibility analysis: New module capabilities are added, and there is no compatibility issue.
 
@@ -146,7 +146,7 @@ msprof-analyze is a performance analysis tool of the MindStudio full-process too
 
 Figure 2: Overall solution of msprof-analyze
 
-# 4. msprof-analyze supports breakdown, comparison, and automatic host bound analysis and identification
+# 4. msprof-analyze Supports Breakdown, Comparison, and Automatic Host Bound Analysis and Identification
 
 ## 4.1 Design Rationale
 
@@ -267,7 +267,7 @@ _Confirm the security design by referring to the security design checklist._
 
 #### 4.6.7.2 Sensitive Data Analysis
 
-##### 1. Sensitive data list
+##### 1. Sensitive Data List
 
 _The specific scope of sensitive data depends on the application scenario of the system. Designers must determine this scope through risk assessment. Typical sensitive data includes authentication credentials (such as passwords) and keys._
 
@@ -277,7 +277,7 @@ _The specific scope of sensitive data depends on the application scenario of the
 | ...             | ...                    | ...                | ...              | ...                        | ...            |
 |                 |                        |                    |                  |                            |                |
 
-##### 2. Sensitive operation check
+##### 2. Sensitive Operation Check
 
 _(1) Lifecycle dimension_
 _For identified sensitive data, identify its lifecycle, covering the processes of generation, use, transmission, persistence, and destruction, to avoid unintentional omissions in subsequent risk identification._

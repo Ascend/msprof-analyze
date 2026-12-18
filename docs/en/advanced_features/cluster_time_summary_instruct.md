@@ -88,5 +88,5 @@ Except for the header format, the data in `cluster_time_summary_{timestamp}.csv`
 **Output Analysis**
 
 * Identify performance bottlenecks by analyzing the proportions of computation, communication, memory copy, and idle durations.
-* Compare duration metrics across ranks within the cluster to locate performance issues. For example, significant fluctuations in computation duration typically indicate inter-rank desynchronization or uneven compute rank performance. Excessive variance in communication duration suggests a need to prioritize troubleshooting for parameter plane network congestion or configuration anomalies.
+* Compare duration metrics across ranks within the cluster to locate performance issues. For example, significant fluctuations in `computing` duration typically indicate inter-rank desynchronization or uneven compute rank performance. Excessive variance in communication duration suggests a need to prioritize troubleshooting for parameter plane network congestion or configuration anomalies.
 * You can use `cluster_time_compare_summary` together with this feature to effectively locate the root cause of cluster performance deterioration.

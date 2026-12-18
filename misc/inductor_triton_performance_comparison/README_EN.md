@@ -21,7 +21,7 @@ Only the PyTorch framework is supported.
 - Clone the code repository.
 
     ```shell
-    git clone https://gitcode.com/Ascend/msprof-analyze -b master
+    git clone https://gitcode.com/Ascend/msprof-analyze -b 26.3.0
     ```
 
 - Install dependencies.
@@ -36,7 +36,7 @@ Only the PyTorch framework is supported.
 1. Prepare a script or model that uses Inductor-based compilation.
 
     ```python
-   import torch
+    import torch
 
     def add(a, b):
         return a + b

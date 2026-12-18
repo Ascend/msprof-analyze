@@ -66,15 +66,15 @@ For detailed instructions on using the tool, see [msprof-analyze User Guide](./d
 
 To improve the efficiency of document retrieval, we provide multiple efficient search methods:
 
-🔹 [AI Q&A (DeepWiki)](https://deepwiki.com/mindstudio-docs/master): Natural-language Q&A for quickly understanding the project architecture and relationships between modules.
-🔹 [AI Q&A (ZRead)](https://zread.ai/mindstudio-docs/master): Provides enhanced Q&A experience and accurately locates feature usage and details.
+🔹 [AI Q&A (DeepWiki)](https://deepwiki.com/mindstudio-docs/master): Natural-language Q&A for quickly understanding the project architecture and relationships between modules.<br>
+🔹 [AI Q&A (ZRead)](https://zread.ai/mindstudio-docs/master): Provides enhanced Q&A experience and accurately locates feature usage and details.<br>
 🔹 [Exact Search (ReadTheDocs)](https://mindstudio-docs-master.readthedocs.io): Supports full-text keyword searches for direct access to information such as APIs, parameters, and error messages.
 
 ## ⚖️ References
 
-🔹 [Release Notes](https://gitcode.com/Ascend/msprof-analyze/releases)
-🔹 [License Notice](docs/en/legal/license_notice.md)
-🔹 [Security Statement](docs/en/legal/security_statement.md)
+🔹 [Release Notes](https://gitcode.com/Ascend/msprof-analyze/releases)<br>
+🔹 [License Notice](docs/en/legal/license_notice.md)<br>
+🔹 [Security Statement](docs/en/legal/security_statement.md)<br>
 🔹 [Disclaimer](docs/en/legal/disclaimer.md)
 
 ## 🤝 Suggestions and Feedback
@@ -85,7 +85,7 @@ You are also welcome to participate in the [satisfaction survey](https://rdccucd
 
 | 💬 Technical Discussion Group | 📢 Official WeChat Account | 🤝 More Ways to Join |
 | :---: | :---: | :--- |
-| <img src="https://raw.gitcode.com/Ascend/msinsight/raw/master/docs/en/user_guide/figures/readme/officialGroupChat.png" width="120"><br><sub>*Scan the QR code to join the technical discussion group*</sub> | <img src="https://raw.gitcode.com/Ascend/msinsight/raw/master/docs/en/user_guide/figures/readme/officialAccount.png" width="120"><br><sub>*Scan the QR code to follow the account for the latest updates*</sub> | Scan the QR codes to join the technical discussion group and follow the official WeChat account. This is a convenient communication platform for MindStudio users and developers:<br>**Ask questions:** Discuss technical issues with community members in real time<br>**Stay updated:** Get the latest version releases and feature updates as soon as they are available<br>**Share experience:** Exchange best practices with other developers<br>🛠️ **Other channels**:<br>👉 Ascend Assistant: [![WeChat](https://img.shields.io/badge/WeChat-07C160?style=flat-square\&logo=wechat\&logoColor=white)](https://gitcode.com/Ascend/msit/blob/master/docs/zh/figures/readme/xiaozhushou.png)<br>👉 Ascend Forum: [![Website](https://img.shields.io/badge/Website-%231e37ff?style=flat-square\&logo=RSS\&logoColor=white)](https://www.hiascend.com/forum/) |
+| <img src="https://raw.gitcode.com/Ascend/msinsight/raw/26.3.0/docs/en/user_guide/figures/readme/officialGroupChat.png" width="120"><br><sub>*Scan the QR code to join the technical discussion group*</sub> | <img src="https://raw.gitcode.com/Ascend/msinsight/raw/26.3.0/docs/en/user_guide/figures/readme/officialAccount.png" width="120"><br><sub>*Scan the QR code to follow the account for the latest updates*</sub> | Scan the QR codes to join the technical discussion group and follow the official WeChat account. This is a convenient communication platform for MindStudio users and developers:<br>**Ask questions:** Discuss technical issues with community members in real time<br>**Stay updated:** Get the latest version releases and feature updates as soon as they are available<br>**Share experience:** Exchange best practices with other developers<br>🛠️ **Other channels**:<br>👉 Ascend Assistant: [![WeChat](https://img.shields.io/badge/WeChat-07C160?style=flat-square\&logo=wechat\&logoColor=white)](https://gitcode.com/Ascend/msit/blob/26.3.0/docs/zh/figures/readme/xiaozhushou.png)<br>👉 Ascend Forum: [![Website](https://img.shields.io/badge/Website-%231e37ff?style=flat-square\&logo=RSS\&logoColor=white)](https://www.hiascend.com/forum/) |
 
 ## 🙏 Acknowledgments
 

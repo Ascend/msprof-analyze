@@ -32,7 +32,7 @@ msprof-analyze -m computational_op_masking [--export_type <export_type>] [--step
 
 | Option | Required/Optional | Description |
 |--------|-------------------|-------------|
-| -m | Required | Specifies the analysis feature. Set it to `computational_op_masking` to enable fine-grained breakdown of cluster profile data. |
+| -m | Required | Specifies the analysis feature. Set it to `computational_op_masking` to enable cluster operator overlap linearity analysis. |
 | --export_type | Optional | Specifies the output file format. Currently, only the `db` format is supported. |
 | --step_id | Optional | Specifies the step ID for which results will be saved. If not specified, results for all steps are output by default. |
 | --parallel_types | Optional | Specifies the extent to which communication operators are overlapped by compute operators across different parallelism modes. For example, "edp,dp;dp;edp" represents [('edp','dp'), ('dp',), ('edp',)]. |

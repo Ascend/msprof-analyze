@@ -44,7 +44,7 @@ Perform the following steps:
       ```python
       def _mapper_func(self, data_map, analysis_class):
           """
-          Extract the profiling data required for cluster analysis from each device, and then aggregate the
+          Extract the profile data required for cluster analysis from each device, and then aggregate the
           results from each device to be processed by a reduce function.
           Params:
               data_map: eg. {"RANK_ID": 1, "profiler_db_path": "xxxx/ascend_pytorch_profiler_1.db"}

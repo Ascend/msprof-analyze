@@ -60,7 +60,7 @@ Install `msprof-analyze`. For details, see [msprof-analyze Installation Guide](.
 
 2. NPU Profile Data Collection
 
-   For the NPU (Ascend) platform, use PyTorch Profiler to collect profile data and ensure that `MSTX` instrumentation is enabled. For details, see [Ascend PyTorch Profiler](https://gitcode.com/Ascend/pytorch/blob/master/docs/en/developer_notes/ascend_pytorch_profiler_user_guide.md).
+   For the NPU (Ascend) platform, use PyTorch Profiler to collect profile data and ensure that `MSTX` instrumentation is enabled. For details, see [Ascend PyTorch Profiler](https://gitcode.com/Ascend/pytorch/blob/v2.15.0-26.3.0/docs/en/developer_notes/ascend_pytorch_profiler_user_guide.md).
 
    The following script shows how to collect NPU profile data for vLLM inference. Before running it, ensure you have modified the vLLM benchmark latency script by referring to [Modifying the vLLM Benchmark Latency Script](#51-modifying-the-vllm-benchmark-latency-script).
 

@@ -8,8 +8,8 @@ This chapter summarizes the advanced analysis features of `msprof-analyze` for c
 
 The following two types of cluster data are supported:
 
-* DB-format cluster data collected by Ascend PyTorch Profiler. For details, see [Ascend PyTorch Profiler](https://gitcode.com/Ascend/pytorch/blob/master/docs/en/developer_notes/ascend_pytorch_profiler_user_guide.md).
-* Lightweight cluster DB data collected by msMonitor. For details, see [msMonitor](https://gitcode.com/Ascend/msmonitor/blob/master/docs/en/quick_start/msmonitor_quick_start.md).
+* DB-format cluster data collected by Ascend PyTorch Profiler. For details, see [Ascend PyTorch Profiler](https://gitcode.com/Ascend/pytorch/blob/v2.15.0-26.3.0/docs/en/developer_notes/ascend_pytorch_profiler_user_guide.md).
+* Lightweight cluster DB data collected by msMonitor. For details, see [msMonitor](https://gitcode.com/Ascend/msmonitor/blob/26.3.0/docs/en/quick_start/msmonitor_quick_start.md).
 
 When using Ascend PyTorch Profiler, you must collect or parse `db`-format results offline. Example:
 
@@ -54,7 +54,7 @@ msprof-analyze -m free_analysis -d ./cluster_data -o ./output
 The command-line options in the example commands are described as follows:
 
 - `-m`: Specifies the analysis feature.
-- `-d`: Specifies the path to the profiling data.
+- `-d`: Specifies the path to the profile data.
 - `-o`: Specifies the output path. If not configured, the results are saved by default in the `cluster_analysis_output` directory under the input path.
 
 ## 4. Output File Description
@@ -141,7 +141,7 @@ The following table primarily describes the input, output, format, execution, an
 
 | Option | Required/Optional | Description | Applicable Scope |
 | --- | --- | --- | --- |
-| `--rank_list` | Optional | Analyzes data for specified ranks. The default value is `all`, indicating that data for all ranks is analyzed. Configure this parameter based on the actual rank IDs of the ranks. The value must be an integer greater than or equal to `0`. If a specified value exceeds the rank IDs actually used for training, only data for valid rank IDs is parsed. For example, if the current environment has rank IDs `0` to `7` but the actual training uses ranks `0` to `3`, and `--rank_list` is configured as `0,3,4` or `10`, only the data for ranks `0` and `3` is parsed. Example: `--rank_list 0,1,2`. | `cann_api_sum`, `compute_op_sum`, `hccl_sum`, `mstx_sum` |
+| `--rank_list` | Optional | Analyzes data for specified ranks. The default value is `all`, indicating that data for all ranks is analyzed. Configure this parameter based on the actual rank IDs of the ranks. The value must be an integer greater than or equal to `0`. If a specified value exceeds the rank IDs actually used for training, only data for valid rank IDs is parsed. For example, if the current environment has rank IDs `0` to `7` but the actual training uses ranks `0` to `3`, and `--rank_list` is configured as `0,3,4` or `10`, only the data for ranks `0` and `3` is parsed. Example: `--rank_list 0,1,2`. | `cann_api_sum`, `compute_op_sum`, `hccl_sum`, `mstx_sum`, `cluster_statistic` |
 | `--step_id` | Optional | Specifies the performance data Step ID for analysis. The performance data for the specified Step ID is analyzed. The specified Step ID must exist in the performance data. If not configured, all data is analyzed by default. Example: `--step_id=1`. | `cann_api_sum`, `compute_op_sum`, `hccl_sum`, `mstx_sum` |
 | `--top_num` | Optional | Sets the number of top-N time-consuming communication operators. The default value is `15`. Example: `--top_num 20`. | `hccl_sum` |
 | `--exclude_op_name` | Optional | Controls whether `op_name` is included in the `compute_op_name` results. Example: `--exclude_op_name`; no argument is required after it. | `compute_op_sum` |
