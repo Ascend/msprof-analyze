@@ -61,7 +61,7 @@ Install `msprof-analyze`. For details, see [msprof-analyze Installation Guide](.
    > - `record_shapes=True` keeps kernel shape and data type information.
    > - Set `profiler_level` to `Level1` or higher to collect the kernel information required for MFU calculation.
    > - If `mstx_domain_include` is configured, make sure FLOPs-related MSTX events are not filtered out. If module-level aggregation is required, also include `Module`.
-   > - MFU calculation no longer uses manual marks in the `flash_attn_args` domain. FlashAttention FLOPs are calculated automatically on the collection side from operator arguments.
+   > - MFU calculation no longer uses manual marks in the `flash_attn_args` domain. Flash Attention FLOPs are calculated automatically on the collection side from operator arguments.
 
 2. (Optional) Add model-level MSTX instrumentation.
 

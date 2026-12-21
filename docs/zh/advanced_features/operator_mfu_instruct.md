@@ -61,7 +61,7 @@
    > * `record_shapes=True` 用于保留 kernel shape 和数据类型信息。
    > * `profiler_level` 建议设置为 `Level1` 及以上，以采集 MFU 计算所需的 kernel 信息。
    > * 如果配置了 `mstx_domain_include`，需要确保 FLOPs 相关 msTX 事件未被过滤；如果需要 module 级 MFU 聚合，还需要包含 `Module`。
-   > * 当前 MFU 计算不再使用 `flash_attn_args` domain 的手动 mark；FlashAttention 的 FLOPs 由采集侧公式根据算子入参自动计算。
+   > * 当前 MFU 计算不再使用 `flash_attn_args` domain 的手动 mark；Flash Attention 的 FLOPs 由采集侧公式根据算子入参自动计算。
 
 2. （可选）添加模型层级 msTX 打点。
 
