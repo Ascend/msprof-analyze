@@ -2,7 +2,7 @@
 
 Some native `torch` APIs involve multiple small operators during delivery and execution, resulting in long durations. You can replace these APIs with NPU APIs to enable fused operators and improve training performance.
 
-For details about the functions and parameters of TorchNPU APIs, see the [torch_npu APIs](https://gitcode.com/Ascend/op-plugin/blob/26.3.0/docs/en/custom_APIs/torch_npu/torch_npu_list.md).
+For details about the functions and parameters of TorchNPU APIs, see the [TorchNPU APIs](https://gitcode.com/Ascend/op-plugin/blob/26.3.0/docs/en/custom_APIs/torch_npu/torch_npu_list.md).
 
 ## 1. Optimizer Replacement
 
